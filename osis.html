@@ -75,23 +75,35 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* Native app feel: disable text selection outside inputs */
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        input, textarea, select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
     </style>
 </head>
-<body class="bg-editorial text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-atharva-600 selection:text-white">
+<body class="bg-editorial text-slate-900 font-sans antialiased overflow-x-hidden select-none">
 
-    <!-- ==================== LOGIN SCREEN (BLUE TOP + WHITE CARD ON MOBILE) ==================== -->
-    <div id="login-screen" class="fixed inset-0 z-50 bg-gradient-to-b from-obsidian via-atharva-900 to-atharva-700 md:bg-editorial md:bg-none overflow-y-auto flex items-stretch md:items-center justify-center p-0 md:p-6">
-        <div class="w-full max-w-4xl bg-transparent md:bg-white md:rounded-[32px] md:shadow-2xl md:shadow-slate-900/10 md:border md:border-white/80 overflow-hidden flex flex-col md:grid md:grid-cols-12 md:my-auto min-h-full md:min-h-0">
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <div id="login-screen" class="min-h-screen w-full flex flex-col md:flex-row md:items-center md:justify-center md:p-6 bg-gradient-to-br from-atharva-700 via-atharva-600 to-obsidian md:bg-editorial">
+        <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 md:rounded-[32px] overflow-hidden md:shadow-bento md:border md:border-slate-200/80 min-h-screen md:min-h-[580px]">
             
-            <!-- Left / Top Visual Brand Panel (Blue Background) -->
-            <div class="flex md:col-span-5 bg-transparent md:bg-obsidian text-white px-6 pt-12 pb-8 md:p-8 flex-col justify-between relative overflow-hidden shrink-0">
-                <!-- Mesh Glow Accents -->
-                <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-500/30 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -bottom-24 -left-16 w-64 h-64 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none"></div>
-
+            <!-- Left / Top Blue Brand Panel -->
+            <div class="md:col-span-5 relative bg-gradient-to-br from-obsidian via-slate-900 to-atharva-700 text-white p-6 sm:p-8 flex flex-col justify-between overflow-hidden shrink-0">
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="relative z-10 flex items-center gap-3">
-                    <div class="w-12 h-12 bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-2 flex items-center justify-center shrink-0">
-                        <img src="/logo.png" alt="Logo ATHARVA" class="w-full h-full object-contain" onerror="handleLogoError(this)">
+                    <div class="w-11 h-11 bg-white/10 border border-white/20 rounded-2xl p-2 flex items-center justify-center shrink-0">
+                        <img src="/logo.png" alt="Logo OSIS" class="w-full h-full object-contain" onerror="handleLogoError(this)">
                     </div>
                     <div>
                         <p class="font-extrabold text-base tracking-wide leading-tight">ATHARVA</p>
@@ -302,13 +314,13 @@
             </header>
 
             <!-- DYNAMIC CONTENT AREA -->
-            <main id="content-area" class="flex-1 p-4 sm:p-6 pb-28 lg:pb-8 max-w-7xl w-full mx-auto"></main>
+            <main id="content-area" class="flex-1 p-4 sm:p-6 pb-24 lg:pb-8 max-w-7xl w-full mx-auto"></main>
         </div>
 
-        <!-- ==================== MOBILE BOTTOM NAVIGATION (DARK GLASS FLOATING DOCK) ==================== -->
-        <div class="lg:hidden fixed bottom-3 inset-x-3 z-30 pointer-events-none">
-            <nav class="pointer-events-auto max-w-md mx-auto bg-obsidian/95 backdrop-blur-xl border border-white/10 rounded-[28px] shadow-float px-2 pb-[env(safe-area-inset-bottom)]">
-                <div class="grid grid-cols-5 items-center h-16">
+        <!-- ==================== MOBILE BOTTOM NAVIGATION (ATTACHED DOCK) ==================== -->
+        <div class="lg:hidden fixed bottom-0 inset-x-0 z-30">
+            <nav class="w-full bg-white/95 backdrop-blur-xl border-t border-slate-200/90 shadow-[0_-6px_24px_-8px_rgba(15,23,42,0.12)] px-2 pb-[env(safe-area-inset-bottom)]">
+                <div class="grid grid-cols-5 items-center h-16 max-w-md mx-auto">
                     <!-- Beranda -->
                     <button onclick="navigate('dashboard')" data-bottom-nav="dashboard" class="bottom-nav-btn flex flex-col items-center justify-center h-12 rounded-2xl gap-0.5 text-slate-400 transition active:scale-95">
                         <i class="ph-bold ph-house text-[20px]"></i>
@@ -323,14 +335,14 @@
 
                     <!-- Center Floating Button (Tugas) -->
                     <div class="flex flex-col items-center justify-center -mt-7">
-                        <button onclick="navigate('tasks')" data-bottom-nav="tasks" class="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white shadow-[0_10px_28px_-4px_rgba(59,130,246,0.65)] ring-4 ring-[#f3f5f9] flex items-center justify-center transition active:scale-90 hover:brightness-110">
+                        <button onclick="navigate('tasks')" data-bottom-nav="tasks" class="w-14 h-14 rounded-full bg-gradient-to-tr from-atharva-700 to-blue-500 text-white shadow-[0_10px_24px_-4px_rgba(29,78,216,0.5)] ring-4 ring-white flex items-center justify-center transition active:scale-90 hover:brightness-110">
                             <i class="ph-bold ph-clipboard-text text-2xl"></i>
                         </button>
-                        <span class="text-[10px] font-bold text-white mt-1">Tugas</span>
+                        <span class="text-[10px] font-bold text-slate-800 mt-1">Tugas</span>
                     </div>
 
                     <!-- Kas OSIS -->
-                    <a href="/kas.html" class="flex flex-col items-center justify-center h-12 rounded-2xl gap-0.5 text-slate-400 hover:text-white transition active:scale-95">
+                    <a href="/kas.html" class="flex flex-col items-center justify-center h-12 rounded-2xl gap-0.5 text-slate-400 hover:text-atharva-600 transition active:scale-95">
                         <i class="ph-bold ph-wallet text-[20px]"></i>
                         <span class="text-[10px] font-semibold">Kas</span>
                     </a>
@@ -564,13 +576,13 @@
                 }
             });
 
-            // Highlight active bottom nav button (mobile dark dock)
+            // Highlight active bottom nav button (mobile attached dock)
             document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
                 if (btn.dataset.bottomNav === route) {
-                    btn.classList.add('text-white', 'bg-white/10');
+                    btn.classList.add('text-atharva-600', 'bg-atharva-50');
                     btn.classList.remove('text-slate-400');
                 } else {
-                    btn.classList.remove('text-white', 'bg-white/10');
+                    btn.classList.remove('text-atharva-600', 'bg-atharva-50');
                     btn.classList.add('text-slate-400');
                 }
             });
