@@ -141,7 +141,7 @@
                         <label class="text-xs font-semibold text-slate-700">Username</label>
                         <div class="relative">
                             <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
-                            <input id="login-username" type="text" placeholder="Contoh: rey, fajar, nadia" required autocomplete="username" class="w-full pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-atharva-600 transition">
+                            <input id="login-username" type="text" placeholder="Contoh: rey, raisya, ridwan" required autocomplete="username" class="w-full pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-atharva-600 transition">
                         </div>
                     </div>
 
@@ -149,7 +149,7 @@
                         <label class="text-xs font-semibold text-slate-700">Password</label>
                         <div class="relative">
                             <i class="ph ph-lock-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
-                            <input id="login-password" type="password" placeholder="Masukkan password (123)" required autocomplete="current-password" class="w-full pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-atharva-600 transition">
+                            <input id="login-password" type="password" placeholder="Masukkan password (atharva)" required autocomplete="current-password" class="w-full pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-atharva-600 transition">
                         </div>
                     </div>
 
@@ -159,7 +159,7 @@
                     </button>
 
                     <div class="pt-5 border-t border-slate-100">
-                        <p class="text-[11px] font-semibold text-slate-500 mb-2.5">Pilih cepat akun dummy (password: <span class="font-mono font-bold text-atharva-600">123</span>)</p>
+                        <p class="text-[11px] font-semibold text-slate-500 mb-2.5">Pilih cepat akun (password: <span class="font-mono font-bold text-atharva-600">atharva</span>)</p>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
                             <button type="button" onclick="fillDemoLogin('rey')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
                                 <span class="block font-bold">rey</span>
@@ -169,21 +169,21 @@
                                 <span class="block font-bold">raisya</span>
                                 <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Wakil Ketua</span>
                             </button>
-                            <button type="button" onclick="fillDemoLogin('fajar')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
-                                <span class="block font-bold">fajar</span>
-                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Kreatif</span>
-                            </button>
-                            <button type="button" onclick="fillDemoLogin('nadia')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
-                                <span class="block font-bold">nadia</span>
-                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Humas</span>
-                            </button>
                             <button type="button" onclick="fillDemoLogin('bintang')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
                                 <span class="block font-bold">bintang</span>
-                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Administrasi</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Sekretaris I</span>
                             </button>
                             <button type="button" onclick="fillDemoLogin('aisyah')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
                                 <span class="block font-bold">aisyah</span>
-                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Pendanaan</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Bendahara I</span>
+                            </button>
+                            <button type="button" onclick="fillDemoLogin('ridwan')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
+                                <span class="block font-bold">ridwan</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Humas</span>
+                            </button>
+                            <button type="button" onclick="fillDemoLogin('nisrina')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
+                                <span class="block font-bold">nisrina</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Kreatif</span>
                             </button>
                         </div>
                     </div>
@@ -279,6 +279,11 @@
                 </div>
 
                 <div class="flex items-center gap-2.5">
+                    <!-- Sync Sheets Button -->
+                    <button onclick="syncFromSheets()" title="Sinkronkan Google Sheets" class="w-10 h-10 bg-white border border-slate-200/80 shadow-soft text-slate-600 hover:text-atharva-600 rounded-xl transition flex items-center justify-center">
+                        <i class="ph ph-arrows-clockwise text-lg"></i>
+                    </button>
+
                     <!-- Notifications Button -->
                     <div class="relative">
                         <button onclick="toggleNotifDropdown()" class="w-10 h-10 bg-white border border-slate-200/80 shadow-soft text-slate-600 hover:text-slate-900 rounded-xl relative transition flex items-center justify-center">
@@ -309,7 +314,7 @@
 
                     <!-- RBAC Role Badge -->
                     <span id="topbar-role-badge" class="hidden sm:inline-flex items-center text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full">
-                        Super Admin
+                        Ketua OSIS
                     </span>
                 </div>
             </header>
@@ -389,22 +394,149 @@
             );
         }
 
-        // --- DUMMY ACCOUNTS (Username & Password) ---
+        // --- KONEKSI GOOGLE SPREADSHEET & DRIVE ---
+        const STORAGE_KEY_USER = 'atharva_session_user';
+        const STORAGE_KEY_STATE = 'atharva_app_state';
+        const STORAGE_KEY_SHEETS_URL = 'atharva_gas_url';
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxwxpgtvP0X0UQaI0QAwCZGCnYJxM6RY__HdrF9H53ZttdAi-sT_5uPThBcb92czH_5/exec';
+        const SPREADSHEET_LINK = 'https://docs.google.com/spreadsheets/d/1yczoH076_hnfOs-U03M5vso_udT2AXQ0jQYzL2rNSMs/edit?usp=sharing';
+
+        // --- DUMMY / FALLBACK ACCOUNTS (otomatis di-update dari sheet AMS_Nama saat sync) ---
         const ACCOUNTS = {
-            rey:     { username: 'rey', password: '123', name: 'Rey', initials: 'RY', label: 'Ketua OSIS', divisi: 'BPH', canEditAll: true, canManageUsers: true, canViewKas: true },
-            raisya:  { username: 'raisya', password: '123', name: 'Raisya', initials: 'RS', label: 'Wakil Ketua OSIS', divisi: 'BPH', canEditAll: true, canManageUsers: false, canViewKas: true },
-            bintang: { username: 'bintang', password: '123', name: 'Bintang', initials: 'BT', label: 'Sekretaris', divisi: 'Administrasi', canEditAll: false, canManageUsers: false, canViewKas: false },
-            aisyah:  { username: 'aisyah', password: '123', name: 'Aisyah', initials: 'AS', label: 'Bendahara', divisi: 'Pendanaan', canEditAll: false, canManageUsers: false, canViewKas: true },
-            fajar:   { username: 'fajar', password: '123', name: 'Fajar', initials: 'FJ', label: 'Koordinator Divisi', divisi: 'Kreatif', canEditAll: false, canManageUsers: false, canViewKas: false },
-            nadia:   { username: 'nadia', password: '123', name: 'Nadia', initials: 'ND', label: 'Anggota OSIS', divisi: 'Humas', canEditAll: false, canManageUsers: false, canViewKas: false }
+            rey:     { username: 'rey', password: 'atharva', name: 'Rey Gusti Nadiyas Pratama', initials: 'RY', label: 'Ketua OSIS', divisi: 'BPH', canEditAll: true, canManageUsers: true, canViewKas: true },
+            raisya:  { username: 'raisya', password: 'atharva', name: 'Raisya Dinda Humairah', initials: 'RS', label: 'Wakil Ketua OSIS', divisi: 'BPH', canEditAll: true, canManageUsers: false, canViewKas: true },
+            bintang: { username: 'bintang', password: 'atharva', name: 'Bintang Dzaki Ahnafi', initials: 'BT', label: 'Sekretaris I', divisi: 'BPH', canEditAll: true, canManageUsers: false, canViewKas: false },
+            aisyah:  { username: 'aisyah', password: 'atharva', name: 'Aisyah Naira Putri', initials: 'AS', label: 'Bendahara I', divisi: 'BPH', canEditAll: true, canManageUsers: false, canViewKas: true },
+            ridwan:  { username: 'ridwan', password: 'atharva', name: 'Ridwan Alifanov Zahri', initials: 'RD', label: 'Ketua Divisi Humas', divisi: 'Humas', canEditAll: false, canManageUsers: false, canViewKas: false },
+            nisrina: { username: 'nisrina', password: 'atharva', name: 'Nisrina Latifah', initials: 'NS', label: 'Ketua Divisi Kreatif', divisi: 'Kreatif', canEditAll: false, canManageUsers: false, canViewKas: false }
         };
 
         let currentUser = ACCOUNTS.rey;
         let currentRoute = 'dashboard';
         let progressChartInstance = null;
 
-        const STORAGE_KEY_USER = 'atharva_session_user';
-        const STORAGE_KEY_STATE = 'atharva_app_state';
+        function getGasUrl() {
+            try { return localStorage.getItem(STORAGE_KEY_SHEETS_URL) || DEFAULT_GAS_URL; } catch (e) { return DEFAULT_GAS_URL; }
+        }
+
+        function setGasUrl(url) {
+            try { localStorage.setItem(STORAGE_KEY_SHEETS_URL, (url || '').trim() || DEFAULT_GAS_URL); } catch (e) {}
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function postToSheets(payload) {
+            const url = getGasUrl();
+            if (!url) return null;
+            try {
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                return await res.json();
+            } catch (err) {
+                console.warn('Gagal kirim ke Spreadsheet:', err);
+                showToast('Gagal sinkron ke Spreadsheet (cek URL Apps Script).', 'error');
+                return null;
+            }
+        }
+
+        function registerAccountFromSheet(r) {
+            const username = String(r.Username || r.username || '').trim().toLowerCase();
+            if (!username) return;
+            const name = String(r.Nama || r.nama || username).trim();
+            const jabatan = String(r.Jabatan || r.jabatan || 'Anggota OSIS').trim();
+            const divisi = String(r.Divisi || r.divisi || 'BPH').trim();
+            const password = String(r.Password || r.password || 'atharva').trim();
+            const isBPH = divisi.toUpperCase() === 'BPH' || /ketua osis|wakil ketua|sekretaris i|sekretaris ii|bendahara i|bendahara ii|super admin/i.test(jabatan);
+            const isLeader = /ketua osis|wakil ketua|super admin/i.test(jabatan);
+            const parts = name.split(/\s+/).filter(Boolean);
+            const initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]).toUpperCase() : name.slice(0, 2).toUpperCase();
+            ACCOUNTS[username] = {
+                username,
+                password,
+                name,
+                initials,
+                label: jabatan,
+                divisi,
+                canEditAll: isBPH,
+                canManageUsers: isLeader,
+                canViewKas: isBPH || /bendahara/i.test(jabatan)
+            };
+        }
+
+        async function syncFromSheets() {
+            const url = getGasUrl();
+            if (!url) return;
+            try {
+                showToast('Menyinkronkan data dari Google Sheets...', 'info');
+                const res = await fetch(url + '?action=all');
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.error || 'Respons tidak valid');
+
+                if (Array.isArray(data.pengurus) && data.pengurus.length) {
+                    STATE.pengurus = data.pengurus.map((r, i) => {
+                        registerAccountFromSheet(r);
+                        return {
+                            id: i + 1,
+                            nama: r.Nama || r.nama || '',
+                            kelas: r.Kelas || r.kelas || '-',
+                            jabatan: r.Jabatan || r.jabatan || '',
+                            divisi: r.Divisi || r.divisi || 'BPH',
+                            kontak: r.Kontak || r.kontak || '-',
+                            status: r.Status || r.status || 'Aktif',
+                            tahun: '2026/2027'
+                        };
+                    });
+                }
+
+                if (Array.isArray(data.izin) && data.izin.length) {
+                    STATE.izin = data.izin.map((r, i) => ({
+                        id: r.ID || (200 + i),
+                        nama: r.Nama || '',
+                        divisi: r.Divisi || '',
+                        jenis: r.Jenis || 'Izin',
+                        tanggal: r.Tanggal || '',
+                        alasan: r.Alasan || '',
+                        fileUrl: r.File_URL || '',
+                        status: r.Status || 'Menunggu',
+                        catatan: r['Catatan / Komentar Penolakan'] || r.Catatan || ''
+                    }));
+                }
+
+                if (Array.isArray(data.tugas) && data.tugas.length) {
+                    STATE.tasks = data.tugas.map((r, i) => ({
+                        id: r.ID || (100 + i),
+                        judul: r.Judul || '',
+                        deskripsi: r.Deskripsi || '',
+                        pic: r.PIC || '',
+                        deadline: r.Deadline || '',
+                        prioritas: r.Prioritas || 'Sedang',
+                        status: r.Status || 'To Do',
+                        bukti: r.Bukti_Nama || '',
+                        buktiUrl: r.Bukti_URL || '',
+                        revisi: r['Komentar / Revisi (Jika Tidak Disetujui)'] || r.Revisi || ''
+                    }));
+                }
+
+                saveAppState();
+                showToast('Sinkronisasi Google Sheets berhasil!', 'success');
+                if (!document.getElementById('app-shell').classList.contains('hidden')) {
+                    renderView(currentRoute);
+                }
+            } catch (err) {
+                console.warn('Sync error:', err);
+                showToast('Gagal sinkronisasi: ' + err.message, 'error');
+            }
+        }
 
         function saveAppState() {
             try {
@@ -441,20 +573,18 @@
 
         function fillDemoLogin(username) {
             document.getElementById('login-username').value = username;
-            document.getElementById('login-password').value = '123';
+            document.getElementById('login-password').value = 'atharva';
         }
 
         // --- IN-MEMORY STATE ---
         const STATE = {
             pengurus: [
-                { id: 1, nama: 'Rey', jabatan: 'Ketua OSIS', divisi: 'BPH', kontak: '0812-3456-7801', status: 'Aktif', tahun: '2026/2027' },
-                { id: 2, nama: 'Raisya', jabatan: 'Wakil Ketua OSIS', divisi: 'BPH', kontak: '0812-3456-7802', status: 'Aktif', tahun: '2026/2027' },
-                { id: 3, nama: 'Bintang', jabatan: 'Sekretaris I', divisi: 'Administrasi', kontak: '0812-3456-7803', status: 'Aktif', tahun: '2026/2027' },
-                { id: 4, nama: 'Shafa', jabatan: 'Sekretaris II', divisi: 'Administrasi', kontak: '0812-3456-7804', status: 'Aktif', tahun: '2026/2027' },
-                { id: 5, nama: 'Aisyah', jabatan: 'Bendahara I', divisi: 'Pendanaan', kontak: '0812-3456-7805', status: 'Aktif', tahun: '2026/2027' },
-                { id: 6, nama: 'Nibroos', jabatan: 'Bendahara II', divisi: 'Pendanaan', kontak: '0812-3456-7806', status: 'Aktif', tahun: '2026/2027' },
-                { id: 7, nama: 'Fajar', jabatan: 'Koordinator', divisi: 'Kreatif', kontak: '0812-3456-7807', status: 'Aktif', tahun: '2026/2027' },
-                { id: 8, nama: 'Nadia', jabatan: 'Anggota', divisi: 'Humas', kontak: '0812-3456-7808', status: 'Aktif', tahun: '2026/2027' },
+                { id: 1, nama: 'Rey Gusti Nadiyas Pratama', kelas: 'XI-1', jabatan: 'Ketua OSIS', divisi: 'BPH', kontak: '-', status: 'Aktif', tahun: '2026/2027' },
+                { id: 2, nama: 'Raisya Dinda Humairah', kelas: 'XI-2', jabatan: 'Wakil Ketua OSIS', divisi: 'BPH', kontak: '-', status: 'Aktif', tahun: '2026/2027' },
+                { id: 3, nama: 'Bintang Dzaki Ahnafi', kelas: 'XI-2', jabatan: 'Sekretaris I', divisi: 'BPH', kontak: '-', status: 'Aktif', tahun: '2026/2027' },
+                { id: 4, nama: 'Shafa Hikmatul Fauziyah', kelas: 'XI-3', jabatan: 'Sekretaris II', divisi: 'BPH', kontak: '-', status: 'Aktif', tahun: '2026/2027' },
+                { id: 5, nama: 'Aisyah Naira Putri', kelas: 'XI-3', jabatan: 'Bendahara I', divisi: 'BPH', kontak: '-', status: 'Aktif', tahun: '2026/2027' },
+                { id: 6, nama: 'Nibroos Salman Althaf', kelas: 'XI-6', jabatan: 'Bendahara II', divisi: 'BPH', kontak: '-', status: 'Aktif', tahun: '2026/2027' },
             ],
             proker: [
                 {
@@ -474,7 +604,7 @@
                     nama: 'SPEKTRA',
                     deskripsi: 'Studi Pertukaran dan Kolaborasi Antar Sekolah untuk menghasilkan inovasi program baru.',
                     divisi: 'Humas',
-                    ketua: 'Nadia',
+                    ketua: 'Ridwan',
                     tanggal: '20 Jan 2027',
                     anggaran: 'Rp 8.000.000',
                     progres: 65,
@@ -486,7 +616,7 @@
                     nama: 'Student Development',
                     deskripsi: 'Seminar dan workshop pengembangan soft skills serta persiapan perkuliahan dan karier.',
                     divisi: 'Kreatif',
-                    ketua: 'Fajar',
+                    ketua: 'Nisrina',
                     tanggal: '14 Feb 2027',
                     anggaran: 'Rp 6.500.000',
                     progres: 40,
@@ -498,7 +628,7 @@
                     nama: 'Digitalisasi Arsip & Surat',
                     deskripsi: 'Pengelolaan seluruh surat keluar-masuk, proposal, dan notulen secara terpusat.',
                     divisi: 'Administrasi',
-                    ketua: 'Bintang',
+                    ketua: 'Furqan',
                     tanggal: '30 Des 2026',
                     anggaran: 'Rp 500.000',
                     progres: 80,
@@ -510,7 +640,7 @@
                     nama: 'ATHARVA Merch & Fundraise',
                     deskripsi: 'Produksi dan penjualan merchandise resmi OSIS untuk mendukung kas kegiatan.',
                     divisi: 'Pendanaan',
-                    ketua: 'Aisyah',
+                    ketua: 'Arya',
                     tanggal: '10 Jan 2027',
                     anggaran: 'Rp 2.000.000',
                     progres: 55,
@@ -520,10 +650,9 @@
             ],
             tasks: [
                 { id: 101, judul: 'Finalisasi RAB SPEKTRA', deskripsi: 'Cek ulang estimasi konsumsi & transportasi.', pic: 'Aisyah', deadline: '23 Des 2026', prioritas: 'Tinggi', status: 'In Progress' },
-                { id: 102, judul: 'Desain Poster Student Development', deskripsi: 'Ukuran IG Feed & Story.', pic: 'Fajar', deadline: '26 Des 2026', prioritas: 'Sedang', status: 'To Do' },
+                { id: 102, judul: 'Desain Poster Student Development', deskripsi: 'Ukuran IG Feed & Story.', pic: 'Nisrina', deadline: '26 Des 2026', prioritas: 'Sedang', status: 'To Do' },
                 { id: 103, judul: 'Surat Undangan Sekolah Mitra', deskripsi: 'Kirim ke 3 sekolah tujuan SPEKTRA.', pic: 'Bintang', deadline: '24 Des 2026', prioritas: 'Tinggi', status: 'Review', bukti: 'Surat_Undangan_SPEKTRA.pdf' },
                 { id: 104, judul: 'LPJ Kegiatan ASA', deskripsi: 'Rekapitulasi foto dan bukti donasi.', pic: 'Shafa', deadline: '10 Des 2026', prioritas: 'Rendah', status: 'Done', bukti: 'LPJ_ASA_Final.pdf' },
-                { id: 105, judul: 'Publikasi Dokumentasi ASA', deskripsi: 'Upload reels ke Instagram resmi ATHARVA.', pic: 'Nadia', deadline: '22 Des 2026', prioritas: 'Sedang', status: 'Review', bukti: 'Reels_ASA_Preview.mp4' },
             ],
             dokumen: [
                 { nama: 'Proposal Kegiatan SPEKTRA 2027.pdf', kategori: 'Proposal', divisi: 'Humas', akses: 'Semua Pengurus', tanggal: '18 Des 2026' },
@@ -533,8 +662,8 @@
             ],
             inventaris: [
                 { nama: 'HT (Handy Talky) Baofeng', jumlah: 12, kondisi: 'Baik', lokasi: 'Lemari Ruang OSIS', pic: 'Nibroos', status: 'Tersedia' },
-                { nama: 'Megaphone Toa', jumlah: 2, kondisi: 'Baik', lokasi: 'Gudang Sekre', pic: 'Fajar', status: 'Dipinjam' },
-                { nama: 'Banner Stand (X-Banner)', jumlah: 4, kondisi: 'Cukup', lokasi: 'Lemari Ruang OSIS', pic: 'Nadia', status: 'Tersedia' },
+                { nama: 'Megaphone Toa', jumlah: 2, kondisi: 'Baik', lokasi: 'Gudang Sekre', pic: 'Nisrina', status: 'Dipinjam' },
+                { nama: 'Banner Stand (X-Banner)', jumlah: 4, kondisi: 'Cukup', lokasi: 'Lemari Ruang OSIS', pic: 'Ridwan', status: 'Tersedia' },
                 { nama: 'Proyektor Portable', jumlah: 1, kondisi: 'Baik', lokasi: 'Loker BPH', pic: 'Rey', status: 'Tersedia' },
             ],
             pengumuman: [
@@ -542,8 +671,8 @@
                 { judul: 'Batas Pengumpulan Revisi LPJ ASA', isi: 'Bagi divisi terkait, harap mengunggah dokumentasi tambahan ke Pusat Dokumen sebelum Jumat.', penulis: 'Bintang (Sekretaris)', tanggal: '18 Des 2026', penting: false },
             ],
             izin: [
-                { id: 201, nama: 'Nadia', divisi: 'Humas', jenis: 'Izin', tanggal: '23 Des 2026', alasan: 'Ada jadwal bimbingan belajar di luar sekolah.', status: 'Menunggu' },
-                { id: 202, nama: 'Fajar', divisi: 'Kreatif', jenis: 'Dispensasi', tanggal: '15 Des 2026', alasan: 'Mewakili sekolah dalam lomba desain poster tingkat kota.', status: 'Disetujui' },
+                { id: 201, nama: 'Ridwan', divisi: 'Humas', jenis: 'Izin', tanggal: '23 Des 2026', alasan: 'Ada jadwal bimbingan belajar di luar sekolah.', fileUrl: '', status: 'Menunggu' },
+                { id: 202, nama: 'Nisrina', divisi: 'Kreatif', jenis: 'Dispensasi', tanggal: '15 Des 2026', alasan: 'Mewakili sekolah dalam lomba desain poster tingkat kota.', fileUrl: '', status: 'Disetujui' },
             ],
             auditLog: [
                 { waktu: '21 Des 2026, 08:45', user: 'Bintang', aksi: 'Mengunggah dokumen Proposal Kegiatan SPEKTRA 2027.pdf' },
@@ -560,7 +689,7 @@
             const account = ACCOUNTS[username];
 
             if (!account || account.password !== password) {
-                showToast('Username atau password salah. Coba akun dummy (pass: 123).', 'error');
+                showToast('Username atau password salah. Default password: atharva', 'error');
                 return;
             }
 
@@ -569,7 +698,6 @@
             } catch (err) {}
 
             applyUserSession(account);
-            
             showToast(`Selamat datang, ${currentUser.name}`, 'success');
             navigate('dashboard');
         }
@@ -606,7 +734,6 @@
             currentRoute = route;
             document.getElementById('page-title').textContent = PAGE_TITLES[route] || 'Beranda';
             
-            // Highlight active sidebar button
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.nav === route) {
                     btn.classList.add('bg-obsidian', 'text-white', 'font-semibold', 'shadow-sm');
@@ -617,7 +744,6 @@
                 }
             });
 
-            // Highlight active bottom nav button (mobile attached dock)
             document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
                 if (btn.dataset.bottomNav === route) {
                     btn.classList.add('text-atharva-600', 'bg-atharva-50');
@@ -659,11 +785,6 @@
 
         // --- 1. DASHBOARD UTAMA ---
         function viewDashboard() {
-            const totalProker = STATE.proker.length;
-            const prokerBerjalan = STATE.proker.filter(p => p.status === 'Berjalan').length;
-            const prokerSelesaiCount = STATE.proker.filter(p => p.status === 'Selesai').length;
-            const taskPending = STATE.tasks.filter(t => t.status !== 'Done').length;
-            const taskReview = STATE.tasks.filter(t => t.status === 'Review').length;
             const myTasks = STATE.tasks.filter(t => t.status !== 'Done').slice(0, 4);
 
             return `
@@ -679,7 +800,7 @@
                             <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Halo, ${currentUser.name}</h3>
                             <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-lg">Pantau progres program kerja, selesaikan tugas yang mendekati deadline, dan kelola kegiatan OSIS MAN 6 Jakarta.</p>
                         </div>
-                        <div class="flex items-center gap-2.5 shrink-0">
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
                             <button onclick="navigate('tasks')" class="px-4 py-2.5 bg-white text-obsidian hover:bg-blue-50 text-xs font-bold rounded-2xl shadow-sm transition flex items-center gap-1.5">
                                 <i class="ph-bold ph-clipboard-text"></i> Buka Tugas
                             </button>
@@ -806,15 +927,21 @@
                         <h3 class="font-bold text-slate-900 text-sm">Data Pengurus OSIS</h3>
                         <p class="text-xs text-slate-500 mt-0.5">Periode 2026/2027 • ${STATE.pengurus.length} Pengurus terdaftar</p>
                     </div>
-                    <button onclick="openAddPengurusModal()" class="px-4 py-2 bg-atharva-600 hover:bg-atharva-700 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5 w-fit">
-                        <i class="ph-bold ph-plus"></i> Tambah Pengurus
-                    </button>
+                    <div class="flex gap-2">
+                        <button onclick="syncFromSheets()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 w-fit">
+                            <i class="ph-bold ph-arrows-clockwise"></i> Sync Sheets
+                        </button>
+                        <button onclick="openAddPengurusModal()" class="px-4 py-2 bg-atharva-600 hover:bg-atharva-700 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5 w-fit">
+                            <i class="ph-bold ph-plus"></i> Tambah Pengurus
+                        </button>
+                    </div>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead class="bg-slate-50/80 text-slate-500 border-b border-slate-200/80 uppercase tracking-wider text-[10px]">
                             <tr>
                                 <th class="px-5 py-3.5 font-semibold">Nama Lengkap</th>
+                                <th class="px-5 py-3.5 font-semibold">Kelas</th>
                                 <th class="px-5 py-3.5 font-semibold">Jabatan</th>
                                 <th class="px-5 py-3.5 font-semibold">Divisi</th>
                                 <th class="px-5 py-3.5 font-semibold">Kontak</th>
@@ -825,6 +952,7 @@
                             ${STATE.pengurus.map(p => `
                                 <tr class="hover:bg-slate-50/80 transition">
                                     <td class="px-5 py-3.5 font-semibold text-slate-900">${p.nama}</td>
+                                    <td class="px-5 py-3.5 text-slate-600">${p.kelas || '-'}</td>
                                     <td class="px-5 py-3.5 text-slate-600">${p.jabatan}</td>
                                     <td class="px-5 py-3.5"><span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg font-medium">${p.divisi}</span></td>
                                     <td class="px-5 py-3.5 text-slate-500">${currentUser.canManageUsers ? p.kontak : '••••••••••'}</td>
@@ -846,7 +974,10 @@
                 <form onsubmit="submitPengurus(event)" class="space-y-4 text-xs">
                     <div><label class="block font-medium text-slate-700 mb-1">Nama Lengkap</label><input id="p-nama" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
                     <div class="grid grid-cols-2 gap-3">
+                        <div><label class="block font-medium text-slate-700 mb-1">Kelas</label><input id="p-kelas" placeholder="XI-1" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
                         <div><label class="block font-medium text-slate-700 mb-1">Jabatan</label><input id="p-jabatan" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
                         <div><label class="block font-medium text-slate-700 mb-1">Divisi</label>
                             <select id="p-divisi" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600">
                                 <option>BPH</option><option>Keagamaan</option><option>Administrasi</option>
@@ -854,8 +985,8 @@
                                 <option>Literasi Adiwiyata</option><option>Pendanaan</option>
                             </select>
                         </div>
+                        <div><label class="block font-medium text-slate-700 mb-1">Kontak (WA)</label><input id="p-kontak" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
                     </div>
-                    <div><label class="block font-medium text-slate-700 mb-1">Kontak (WA)</label><input id="p-kontak" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
                     <button type="submit" class="w-full py-2.5 bg-atharva-600 hover:bg-atharva-700 text-white font-semibold rounded-xl transition">Simpan Data</button>
                 </form>
             `);
@@ -866,6 +997,7 @@
             STATE.pengurus.push({
                 id: Date.now(),
                 nama: document.getElementById('p-nama').value,
+                kelas: document.getElementById('p-kelas').value,
                 jabatan: document.getElementById('p-jabatan').value,
                 divisi: document.getElementById('p-divisi').value,
                 kontak: document.getElementById('p-kontak').value,
@@ -878,20 +1010,20 @@
             renderView('pengurus');
         }
 
-        // --- 4. TASK MANAGEMENT (KANBAN + FILTER PER AKUN + UPLOAD -> REVIEW -> ACC) ---
+        // --- 4. TASK MANAGEMENT (KANBAN + UPLOAD -> DRIVE -> REVIEW -> ACC/REVISI/TOLAK BPH) ---
         function viewTasks() {
             const cols = ['To Do', 'In Progress', 'Review', 'Done'];
-            const canAcc = currentUser.canEditAll;
+            const canAcc = currentUser.canEditAll || currentUser.divisi.toUpperCase() === 'BPH';
             const visibleTasks = canAcc
                 ? STATE.tasks
-                : STATE.tasks.filter(t => t.pic.toLowerCase() === currentUser.name.toLowerCase());
+                : STATE.tasks.filter(t => t.pic.toLowerCase() === currentUser.name.toLowerCase() || currentUser.name.toLowerCase().includes(t.pic.toLowerCase()));
 
             return `
             <div class="view-section space-y-5">
                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft">
                     <div>
-                        <p class="text-xs font-semibold text-slate-900">${canAcc ? 'Semua Tugas Pengurus' : `Tugas Saya (${currentUser.name} · ${currentUser.divisi})`}</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Upload bukti pengerjaan → status berubah jadi <strong class="text-amber-600">Sedang Direview</strong> → ACC hingga <strong class="text-emerald-600">Selesai</strong>.</p>
+                        <p class="text-xs font-semibold text-slate-900">${canAcc ? 'Semua Tugas Pengurus (Akses BPH)' : `Tugas Saya (${currentUser.name} · ${currentUser.divisi})`}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Upload bukti pengerjaan ke Drive → status berubah jadi <strong class="text-amber-600">Sedang Direview</strong> → BPH dapat <strong>ACC, Revisi, atau Tolak</strong> beserta keterangan.</p>
                     </div>
                     ${canAcc ? `
                     <button onclick="openAddTaskModal()" class="px-4 py-2 bg-atharva-600 hover:bg-atharva-700 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-1.5 w-fit shrink-0 transition">
@@ -900,8 +1032,12 @@
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
                     ${cols.map(col => {
-                        const items = visibleTasks.filter(t => t.status === col);
-                        const colLabel = col === 'Review' ? 'Sedang Direview' : col === 'Done' ? 'Selesai' : col;
+                        const items = visibleTasks.filter(t => {
+                            if (col === 'In Progress') return t.status === 'In Progress' || t.status === 'Revisi';
+                            if (col === 'Done') return t.status === 'Done' || t.status === 'ACC' || t.status === 'Ditolak';
+                            return t.status === col;
+                        });
+                        const colLabel = col === 'Review' ? 'Sedang Direview' : col === 'Done' ? 'Selesai / Ditolak' : col;
                         const dotColor = col === 'To Do' ? 'bg-slate-400' : col === 'In Progress' ? 'bg-blue-500' : col === 'Review' ? 'bg-amber-500' : 'bg-emerald-500';
                         return `
                         <div class="bg-slate-100/70 border border-slate-200/70 rounded-2xl p-3 space-y-3">
@@ -921,24 +1057,23 @@
                                         </div>
                                         <h4 class="text-xs font-bold text-slate-900">${t.judul}</h4>
                                         <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${t.deskripsi}</p>
-                                        ${t.revisi ? `<div class="text-[10px] font-medium text-rose-700 bg-rose-50 border border-rose-200/80 px-2.5 py-1.5 rounded-lg mt-2.5 flex items-start gap-1.5"><i class="ph-bold ph-warning-circle mt-0.5 shrink-0"></i> <span><strong>Catatan Revisi:</strong> ${t.revisi}</span></div>` : ''}
-                                        ${t.bukti ? `<div class="text-[10px] font-medium text-atharva-600 bg-atharva-50 border border-atharva-100 px-2.5 py-1.5 rounded-lg mt-2.5 flex items-center gap-1.5 truncate"><i class="ph-bold ph-paperclip shrink-0"></i> <span class="truncate">${t.bukti}</span></div>` : ''}
-                                        <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                        ${t.revisi ? `<div class="text-[10px] font-medium text-rose-700 bg-rose-50 border border-rose-200/80 px-2.5 py-1.5 rounded-lg mt-2.5 flex items-start gap-1.5"><i class="ph-bold ph-warning-circle mt-0.5 shrink-0"></i> <span><strong>Keterangan / Revisi:</strong> ${t.revisi}</span></div>` : ''}
+                                        ${t.bukti ? `<div class="text-[10px] font-medium text-atharva-600 bg-atharva-50 border border-atharva-100 px-2.5 py-1.5 rounded-lg mt-2.5 flex items-center gap-1.5 truncate">${t.buktiUrl ? `<a href="${t.buktiUrl}" target="_blank" class="flex items-center gap-1.5 underline truncate"><i class="ph-bold ph-paperclip shrink-0"></i> ${t.bukti}</a>` : `<i class="ph-bold ph-paperclip shrink-0"></i> <span class="truncate">${t.bukti}</span>`}</div>` : ''}
+                                        <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                                             <span class="text-[11px] font-medium text-slate-600 flex items-center gap-1"><i class="ph ph-user"></i> ${t.pic}</span>
                                             ${col === 'To Do' || col === 'In Progress' ? `
-                                                <button onclick="openUploadTaskModal(${t.id})" class="text-[11px] font-semibold bg-atharva-600 text-white hover:bg-atharva-700 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition">
+                                                <button onclick="openUploadTaskModal('${t.id}')" class="text-[11px] font-semibold bg-atharva-600 text-white hover:bg-atharva-700 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition">
                                                     <i class="ph-bold ph-upload-simple"></i> Upload
                                                 </button>
                                             ` : col === 'Review' ? (canAcc ? `
-                                                <div class="flex items-center gap-1.5">
-                                                    <button onclick="openRevisiTaskModal(${t.id})" class="text-[11px] font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 px-2 py-1.5 rounded-lg flex items-center gap-1 transition">
-                                                        <i class="ph-bold ph-arrow-counter-clockwise"></i> Revisi
-                                                    </button>
-                                                    <button onclick="accTask(${t.id})" class="text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition">
-                                                        <i class="ph-bold ph-check"></i> ACC
-                                                    </button>
+                                                <div class="flex flex-wrap items-center gap-1">
+                                                    <button onclick="openRevisiTaskModal('${t.id}', 'Ditolak')" class="text-[10px] font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 px-2 py-1 rounded-lg transition">Tolak</button>
+                                                    <button onclick="openRevisiTaskModal('${t.id}', 'Revisi')" class="text-[10px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 px-2 py-1 rounded-lg transition">Revisi</button>
+                                                    <button onclick="accTask('${t.id}')" class="text-[10px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 px-2.5 py-1 rounded-lg transition">ACC</button>
                                                 </div>
-                                            ` : `<span class="text-[10px] font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-md">Direview</span>`) : `
+                                            ` : `<span class="text-[10px] font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-md">Direview BPH</span>`) : t.status === 'Ditolak' ? `
+                                                <span class="text-[11px] text-rose-600 font-semibold flex items-center gap-1"><i class="ph-bold ph-x-circle"></i> Ditolak</span>
+                                            ` : `
                                                 <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1"><i class="ph-bold ph-check-circle"></i> Selesai</span>
                                             `}
                                         </div>
@@ -952,16 +1087,16 @@
         }
 
         function openUploadTaskModal(id) {
-            const task = STATE.tasks.find(t => t.id === id);
+            const task = STATE.tasks.find(t => String(t.id) === String(id));
             if (!task) return;
             openModal('Upload Bukti Tugas', `
-                <form onsubmit="submitUploadTask(event, ${id})" class="space-y-4 text-xs">
+                <form onsubmit="submitUploadTask(event, '${id}')" class="space-y-4 text-xs">
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
                         <p class="font-bold text-slate-900">${task.judul}</p>
                         <p class="text-slate-500 mt-1">${task.deskripsi}</p>
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1.5">Pilih File Bukti (PDF, JPG, PNG, DOCX)</label>
+                        <label class="block font-medium text-slate-700 mb-1.5">Pilih File Bukti (PDF, JPG, PNG, DOCX → Drive)</label>
                         <input id="t-upload-file" type="file" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-atharva-50 file:text-atharva-600">
                     </div>
                     <div>
@@ -973,13 +1108,28 @@
             `);
         }
 
-        function submitUploadTask(e, id) {
+        async function submitUploadTask(e, id) {
             e.preventDefault();
             const fileInput = document.getElementById('t-upload-file');
-            const task = STATE.tasks.find(t => t.id === id);
+            const task = STATE.tasks.find(t => String(t.id) === String(id));
             if (!task || !fileInput.files.length) return;
 
-            task.bukti = fileInput.files[0].name;
+            const file = fileInput.files[0];
+            let fileBase64 = '';
+            if (getGasUrl()) {
+                showToast('Mengunggah bukti tugas ke Google Drive...', 'info');
+                fileBase64 = await fileToBase64(file);
+                const resp = await postToSheets({
+                    action: 'uploadBuktiTugas',
+                    id: task.id,
+                    fileBase64,
+                    fileName: file.name,
+                    mimeType: file.type
+                });
+                if (resp && resp.fileUrl) task.buktiUrl = resp.fileUrl;
+            }
+
+            task.bukti = file.name;
             task.status = 'Review';
             task.revisi = '';
             STATE.auditLog.unshift({
@@ -993,46 +1143,51 @@
             renderView('tasks');
         }
 
-        function openRevisiTaskModal(id) {
-            const task = STATE.tasks.find(t => t.id === id);
+        function openRevisiTaskModal(id, mode = 'Revisi') {
+            const task = STATE.tasks.find(t => String(t.id) === String(id));
             if (!task) return;
-            openModal('Kirim Catatan Revisi', `
-                <form onsubmit="submitRevisiTask(event, ${id})" class="space-y-4 text-xs">
+            const isTolak = mode === 'Ditolak';
+            openModal(isTolak ? 'Tolak Tugas & Keterangan' : 'Kirim Catatan Revisi', `
+                <form onsubmit="submitRevisiTask(event, '${id}', '${mode}')" class="space-y-4 text-xs">
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
                         <p class="font-bold text-slate-900">${task.judul}</p>
                         <p class="text-slate-500 mt-0.5">PIC: ${task.pic}</p>
                     </div>
                     <div>
-                        <label class="block font-medium text-slate-700 mb-1.5">Catatan / Komentar Revisi</label>
-                        <textarea id="t-revisi-note" rows="3" required placeholder="Jelaskan bagian yang perlu diperbaiki..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-rose-500"></textarea>
+                        <label class="block font-medium text-slate-700 mb-1.5">Keterangan / Alasan ${isTolak ? 'Penolakan' : 'Revisi'}</label>
+                        <textarea id="t-revisi-note" rows="3" required placeholder="Jelaskan bagian yang perlu diperbaiki atau alasan penolakan..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-rose-500"></textarea>
                     </div>
-                    <button type="submit" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl transition">Kembalikan untuk Revisi</button>
+                    <button type="submit" class="w-full py-2.5 ${isTolak ? 'bg-rose-600 hover:bg-rose-700' : 'bg-amber-600 hover:bg-amber-700'} text-white font-semibold rounded-xl transition">
+                        ${isTolak ? 'Tolak Tugas' : 'Kembalikan untuk Revisi'}
+                    </button>
                 </form>
             `);
         }
 
-        function submitRevisiTask(e, id) {
+        async function submitRevisiTask(e, id, mode = 'Revisi') {
             e.preventDefault();
-            const task = STATE.tasks.find(t => t.id === id);
+            const task = STATE.tasks.find(t => String(t.id) === String(id));
             if (!task) return;
             const note = document.getElementById('t-revisi-note').value.trim();
             task.revisi = note;
-            task.status = 'In Progress';
+            task.status = mode === 'Ditolak' ? 'Ditolak' : 'Revisi';
+            await postToSheets({ action: mode === 'Ditolak' ? 'tolakTugas' : 'revisiTugas', id: task.id, revisi: note, status: task.status, accOleh: currentUser.name });
             STATE.auditLog.unshift({
                 waktu: 'Baru saja',
                 user: currentUser.name,
-                aksi: `Memberikan revisi pada tugas "${task.judul}"`
+                aksi: `Memberikan status ${task.status} pada tugas "${task.judul}" (${note})`
             });
             saveAppState();
             closeModal();
-            showToast(`Catatan revisi terkirim ke ${task.pic}.`, 'info');
+            showToast(`Tugas "${task.judul}" ditandai ${task.status}.`, 'info');
             renderView('tasks');
         }
 
-        function accTask(id) {
-            const task = STATE.tasks.find(t => t.id === id);
+        async function accTask(id) {
+            const task = STATE.tasks.find(t => String(t.id) === String(id));
             if (!task) return;
             task.status = 'Done';
+            await postToSheets({ action: 'accTugas', id: task.id, accOleh: currentUser.name });
             STATE.auditLog.unshift({
                 waktu: 'Baru saja',
                 user: currentUser.name,
@@ -1062,9 +1217,9 @@
             `);
         }
 
-        function submitTask(e) {
+        async function submitTask(e) {
             e.preventDefault();
-            STATE.tasks.unshift({
+            const newTask = {
                 id: Date.now(),
                 judul: document.getElementById('t-judul').value.trim(),
                 deskripsi: document.getElementById('t-desc').value.trim(),
@@ -1072,11 +1227,13 @@
                 deadline: document.getElementById('t-deadline').value.trim(),
                 prioritas: document.getElementById('t-prio').value,
                 status: 'To Do'
-            });
+            };
+            STATE.tasks.unshift(newTask);
+            await postToSheets({ action: 'addTugas', ...newTask });
             STATE.auditLog.unshift({
                 waktu: 'Baru saja',
                 user: currentUser.name,
-                aksi: `Menambahkan tugas baru "${document.getElementById('t-judul').value.trim()}"`
+                aksi: `Menambahkan tugas baru "${newTask.judul}"`
             });
             saveAppState();
             closeModal();
@@ -1087,7 +1244,7 @@
         // --- 5. DIVISI WORKSPACE ---
         function viewDivisi() {
             const isBPH = currentUser.canEditAll || currentUser.divisi === 'BPH';
-            const divisiList = ['BPH', 'Keagamaan', 'Administrasi', 'Humas', 'Kreatif', 'Pendanaan'];
+            const divisiList = ['BPH', 'Keagamaan', 'Administrasi', 'Humas', 'Kreatif', 'Bela Negara', 'Pendanaan', 'Literasi Adiwiyata'];
             const visibleDivisi = isBPH ? divisiList : [currentUser.divisi];
 
             return `
@@ -1226,19 +1383,33 @@
             </div>`;
         }
 
+        function viewNotulen() {
+            return `
+            <div class="view-section bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft space-y-3">
+                <h3 class="font-bold text-slate-900 text-sm">Notulen Rapat</h3>
+                <p class="text-xs text-slate-500">Catatan keputusan rapat dan tindak lanjut pengurus OSIS.</p>
+                <div class="divide-y divide-slate-100 text-xs">
+                    <div class="py-3">
+                        <p class="font-semibold text-slate-900">Rapat Pleno #4 — Finalisasi SPEKTRA</p>
+                        <p class="text-slate-500 mt-1">15 Des 2026 • Notulis: Bintang Dzaki Ahnafi</p>
+                    </div>
+                </div>
+            </div>`;
+        }
+
         // --- 7B. PENGAJUAN IZIN & DISPENSASI ---
         function viewIzin() {
-            const canApprove = currentUser.canEditAll;
+            const canApprove = currentUser.canEditAll || currentUser.divisi.toUpperCase() === 'BPH';
             const items = canApprove
                 ? STATE.izin
-                : STATE.izin.filter(i => i.nama.toLowerCase() === currentUser.name.toLowerCase());
+                : STATE.izin.filter(i => i.nama.toLowerCase() === currentUser.name.toLowerCase() || currentUser.name.toLowerCase().includes(i.nama.toLowerCase()));
 
             return `
             <div class="view-section space-y-5">
                 <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h3 class="font-bold text-slate-900 text-sm">Pengajuan Izin & Dispensasi</h3>
-                        <p class="text-xs text-slate-500 mt-0.5">${canApprove ? 'Kelola dan setujui pengajuan izin seluruh pengurus.' : 'Ajukan izin rapat atau dispensasi kegiatan OSIS.'}</p>
+                        <p class="text-xs text-slate-500 mt-0.5">${canApprove ? 'Akses BPH: ACC, Revisi, atau Tolak pengajuan izin beserta keterangan.' : 'Ajukan izin rapat atau dispensasi kegiatan OSIS.'}</p>
                     </div>
                     <button onclick="openAddIzinModal()" class="px-4 py-2 bg-atharva-600 hover:bg-atharva-700 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-1.5 w-fit shrink-0 transition">
                         <i class="ph-bold ph-plus"></i> Ajukan Izin
@@ -1253,26 +1424,55 @@
                     ` : items.map(i => `
                         <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="space-y-1">
-                                <div class="flex items-center gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <span class="font-bold text-slate-900 text-sm">${i.nama}</span>
                                     <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${i.divisi}</span>
                                     <span class="text-[10px] font-semibold bg-atharva-50 text-atharva-600 px-2 py-0.5 rounded-md">${i.jenis}</span>
                                 </div>
                                 <p class="text-xs text-slate-600">${i.alasan}</p>
+                                ${i.catatan ? `<p class="text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200/80 px-2.5 py-1 rounded-lg mt-1 inline-block"><strong>Keterangan BPH:</strong> ${i.catatan}</p>` : ''}
+                                ${i.fileUrl ? `<br><a href="${i.fileUrl}" target="_blank" class="inline-flex items-center gap-1 text-[10px] font-semibold text-atharva-600 bg-atharva-50 px-2 py-0.5 rounded mt-1 hover:underline"><i class="ph-bold ph-paperclip"></i> Lihat Lampiran Drive</a>` : ''}
                                 <p class="text-[11px] text-slate-400">Tanggal: ${i.tanggal}</p>
                             </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                ${i.status === 'Menunggu' && canApprove ? `
-                                    <button onclick="updateIzinStatus(${i.id}, 'Ditolak')" class="px-3 py-1.5 text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 rounded-xl transition">Tolak</button>
-                                    <button onclick="updateIzinStatus(${i.id}, 'Disetujui')" class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl transition">ACC</button>
-                                ` : `
-                                    <span class="text-[11px] font-semibold px-3 py-1 rounded-full ${i.status === 'Disetujui' ? 'bg-emerald-50 text-emerald-700' : i.status === 'Ditolak' ? 'bg-rose-50 text-rose-600' : 'bg-amber-50 text-amber-700'}">${i.status}</span>
-                                `}
+                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                                ${canApprove ? `
+                                    <button onclick="openIzinActionModal('${i.id}', 'Ditolak')" class="px-2.5 py-1.5 text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 rounded-xl transition">Tolak</button>
+                                    <button onclick="openIzinActionModal('${i.id}', 'Revisi')" class="px-2.5 py-1.5 text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 rounded-xl transition">Revisi</button>
+                                    <button onclick="openIzinActionModal('${i.id}', 'Disetujui')" class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl transition">ACC</button>
+                                ` : ''}
+                                <span class="text-[11px] font-semibold px-3 py-1 rounded-full ${i.status === 'Disetujui' || i.status === 'ACC' ? 'bg-emerald-50 text-emerald-700' : i.status === 'Ditolak' ? 'bg-rose-50 text-rose-600' : i.status === 'Revisi' ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-700'}">${i.status}</span>
                             </div>
                         </div>
                     `).join('')}
                 </div>
             </div>`;
+        }
+
+        function openIzinActionModal(id, status) {
+            const item = STATE.izin.find(i => String(i.id) === String(id));
+            if (!item) return;
+            openModal(`${status === 'Disetujui' ? 'ACC' : status} Pengajuan Izin`, `
+                <form onsubmit="submitIzinAction(event, '${id}', '${status}')" class="space-y-4 text-xs">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                        <p class="font-bold text-slate-900">${item.nama} (${item.divisi})</p>
+                        <p class="text-slate-500 mt-0.5">${item.jenis} • ${item.tanggal}</p>
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1.5">Keterangan / Catatan BPH</label>
+                        <textarea id="iz-action-note" rows="3" ${status === 'Disetujui' ? '' : 'required'} placeholder="Tambahkan keterangan atau alasan ${status.toLowerCase()}..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 ${status === 'Disetujui' ? 'bg-emerald-600 hover:bg-emerald-700' : status === 'Ditolak' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-amber-600 hover:bg-amber-700'} text-white font-semibold rounded-xl transition">
+                        Simpan Status: ${status === 'Disetujui' ? 'ACC' : status}
+                    </button>
+                </form>
+            `);
+        }
+
+        async function submitIzinAction(e, id, status) {
+            e.preventDefault();
+            const catatan = document.getElementById('iz-action-note').value.trim();
+            await updateIzinStatus(id, status, catatan);
+            closeModal();
         }
 
         function openAddIzinModal() {
@@ -1294,41 +1494,61 @@
                         <label class="block font-medium text-slate-700 mb-1">Alasan</label>
                         <textarea id="iz-alasan" rows="3" required placeholder="Tuliskan alasan singkat dan jelas..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></textarea>
                     </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">Lampiran Surat / Bukti (Opsional → Drive)</label>
+                        <input id="iz-file" type="file" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-atharva-50 file:text-atharva-600">
+                    </div>
                     <button type="submit" class="w-full py-2.5 bg-atharva-600 hover:bg-atharva-700 text-white font-semibold rounded-xl transition">Kirim Pengajuan</button>
                 </form>
             `);
         }
 
-        function submitIzin(e) {
+        async function submitIzin(e) {
             e.preventDefault();
-            STATE.izin.unshift({
+            const f = document.getElementById('iz-file');
+            let fileBase64 = '', fileName = '', mimeType = '';
+            if (f && f.files.length) {
+                const file = f.files[0];
+                fileName = file.name;
+                mimeType = file.type;
+                if (getGasUrl()) fileBase64 = await fileToBase64(file);
+            }
+            const newIzin = {
                 id: Date.now(),
                 nama: currentUser.name,
                 divisi: currentUser.divisi,
                 jenis: document.getElementById('iz-jenis').value,
                 tanggal: document.getElementById('iz-tanggal').value.trim(),
                 alasan: document.getElementById('iz-alasan').value.trim(),
+                fileUrl: '',
                 status: 'Menunggu'
-            });
+            };
+            if (getGasUrl()) {
+                showToast('Mengirim pengajuan izin ke Spreadsheet...', 'info');
+                const resp = await postToSheets({ action: 'submitIzin', ...newIzin, fileBase64, fileName, mimeType });
+                if (resp && resp.fileUrl) newIzin.fileUrl = resp.fileUrl;
+            }
+            STATE.izin.unshift(newIzin);
             STATE.auditLog.unshift({
                 waktu: 'Baru saja',
                 user: currentUser.name,
-                aksi: `Mengajukan ${document.getElementById('iz-jenis').value} untuk tanggal ${document.getElementById('iz-tanggal').value.trim()}`
+                aksi: `Mengajukan ${newIzin.jenis} untuk tanggal ${newIzin.tanggal}`
             });
             saveAppState();
             closeModal();
             showToast('Pengajuan izin berhasil dikirim', 'success');
             renderView('izin');
         }
-
-        function updateIzinStatus(id, status) {
-            const item = STATE.izin.find(i => i.id === id);
+        async function updateIzinStatus(id, status, catatan = '') {
+            const item = STATE.izin.find(i => String(i.id) === String(id));
             if (!item) return;
             item.status = status;
+            item.catatan = catatan;
+            await postToSheets({ action: 'updateIzin', id: item.id, status, catatan, accOleh: currentUser.name });
             STATE.auditLog.unshift({
                 waktu: 'Baru saja',
                 user: currentUser.name,
-                aksi: `${status} pengajuan ${item.jenis} milik ${item.nama}`
+                aksi: `${status} pengajuan ${item.jenis} milik ${item.nama}${catatan ? ` (${catatan})` : ''}`
             });
             saveAppState();
             showToast(`Pengajuan izin ${item.nama} ${status.toLowerCase()}.`, status === 'Disetujui' ? 'success' : 'info');
@@ -1407,26 +1627,51 @@
         }
 
         function viewPengaturan() {
+            const gasUrl = getGasUrl();
             return `
-            <div class="view-section bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft space-y-4">
-                <div>
-                    <h3 class="font-bold text-slate-900 text-sm">Keamanan & Audit Log</h3>
-                    <p class="text-xs text-slate-500 mt-0.5">Pencatatan aktivitas penting pengguna di dalam sistem.</p>
-                </div>
-                <div class="divide-y divide-slate-100 border border-slate-200/80 rounded-xl overflow-hidden text-xs">
-                    ${STATE.auditLog.map(l => `
-                        <div class="p-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 bg-slate-50/50">
-                            <span><strong class="text-slate-900">${l.user}</strong> — ${l.aksi}</span>
-                            <span class="text-slate-400 text-[11px]">${l.waktu}</span>
+            <div class="view-section space-y-5">
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm">Koneksi Google Spreadsheet & Drive</h3>
+                            <p class="text-[11px] text-slate-500">Terhubung ke sheet <code class="font-semibold">AMS_Nama</code>, <code class="font-semibold">AMS_Izin</code>, dan <code class="font-semibold">AMS_Tugas</code>.</p>
                         </div>
-                    `).join('')}
+                        <a href="${SPREADSHEET_LINK}" target="_blank" class="text-xs font-semibold text-atharva-600 hover:underline flex items-center gap-1"><i class="ph-bold ph-arrow-square-out"></i> Buka Spreadsheet</a>
+                    </div>
+                    <form onsubmit="saveGasUrlForm(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input id="gas-url-input" type="url" value="${gasUrl}" placeholder="Tempel URL Web App Google Apps Script di sini..." class="flex-1 px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+                        <button type="submit" class="px-4 py-2.5 bg-atharva-600 text-white text-xs font-semibold rounded-xl">Simpan URL</button>
+                        <button type="button" onclick="syncFromSheets()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl">Sync Sekarang</button>
+                    </form>
+                </div>
+
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft space-y-4">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">Keamanan & Audit Log</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Pencatatan aktivitas penting pengguna di dalam sistem.</p>
+                    </div>
+                    <div class="divide-y divide-slate-100 border border-slate-200/80 rounded-xl overflow-hidden text-xs">
+                        ${STATE.auditLog.map(l => `
+                            <div class="p-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 bg-slate-50/50">
+                                <span><strong class="text-slate-900">${l.user}</strong> — ${l.aksi}</span>
+                                <span class="text-slate-400 text-[11px]">${l.waktu}</span>
+                            </div>
+                        `).join('')}
+                    </div>
                 </div>
             </div>`;
         }
 
+        function saveGasUrlForm(e) {
+            e.preventDefault();
+            const val = document.getElementById('gas-url-input').value.trim();
+            setGasUrl(val);
+            showToast(val ? 'URL Google Apps Script disimpan!' : 'Koneksi dikembalikan ke default.', 'success');
+        }
+
         // --- 8. PROFIL SAYA ---
         function viewProfil() {
-            const myTasks = STATE.tasks.filter(t => t.pic.toLowerCase() === currentUser.name.toLowerCase());
+            const myTasks = STATE.tasks.filter(t => t.pic.toLowerCase() === currentUser.name.toLowerCase() || currentUser.name.toLowerCase().includes(t.pic.toLowerCase()));
             const doneCount = myTasks.filter(t => t.status === 'Done').length;
             return `
             <div class="view-section max-w-lg mx-auto space-y-4">
@@ -1487,10 +1732,13 @@
             }
         });
 
-        // Restore session & saved data on page load
+        // Restore session, saved data, and auto-sync from Google Sheets on page load
         window.addEventListener('DOMContentLoaded', () => {
             loadAppState();
             try {
+                if (!localStorage.getItem(STORAGE_KEY_SHEETS_URL)) {
+                    localStorage.setItem(STORAGE_KEY_SHEETS_URL, DEFAULT_GAS_URL);
+                }
                 const savedUsername = localStorage.getItem(STORAGE_KEY_USER);
                 if (savedUsername && ACCOUNTS[savedUsername]) {
                     applyUserSession(ACCOUNTS[savedUsername]);
@@ -1499,6 +1747,7 @@
             } catch (e) {
                 console.warn('Gagal memulihkan sesi:', e);
             }
+            if (getGasUrl()) syncFromSheets();
         });
     </script>
 </body>
