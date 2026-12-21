@@ -1,0 +1,1295 @@
+<!-- Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B1120',
+                        charcoal: {
+                            950: '#09090b',
+                            900: '#18181b',
+                            800: '#27272a',
+                            700: '#3f3f46',
+                            600: '#52525b',
+                        },
+                        atharva: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#3b82f6',
+                            600: '#1d4ed8',
+                            700: '#1e3a8a',
+                            900: '#0f172a',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -6px rgba(15, 23, 42, 0.06)',
+                        'bento': '0 10px 30px -12px rgba(15, 23, 42, 0.08)',
+                        'float': '0 16px 40px -10px rgba(11, 17, 32, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Subtle editorial dot canvas */
+        .bg-editorial {
+            background-color: #f3f5f9;
+            background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+        
+        /* Smooth view transitions */
+        .view-section { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-editorial text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-atharva-600 selection:text-white">
+
+    <!-- ==================== LOGIN SCREEN (UNIQUE SPLIT EDITORIAL) ==================== -->
+    <div id="login-screen" class="fixed inset-0 z-50 bg-editorial flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-4xl bg-white rounded-[32px] shadow-2xl shadow-slate-900/10 border border-white/80 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+            
+            <!-- Left Visual Brand Panel -->
+            <div class="hidden md:flex md:col-span-5 bg-obsidian text-white p-8 flex-col justify-between relative overflow-hidden">
+                <!-- Mesh Glow Accents -->
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-600/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-16 w-64 h-64 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-center gap-3">
+                    <div class="w-11 h-11 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-2 flex items-center justify-center">
+                        <img src="/logo.png" alt="Logo ATHARVA" class="w-full h-full object-contain" onerror="handleLogoError(this)">
+                    </div>
+                    <div>
+                        <p class="font-extrabold text-sm tracking-wide">ATHARVA</p>
+                        <p class="text-[11px] text-slate-400">OSIS MAN 6 Jakarta</p>
+                    </div>
+                </div>
+
+                <div class="relative z-10 my-10">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-white/10 border border-white/15 text-blue-200 px-3 py-1 rounded-full mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Internal Workspace
+                    </span>
+                    <h2 class="text-2xl font-extrabold leading-snug tracking-tight">
+                        Satu ruang kerja untuk seluruh pengurus OSIS.
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                        Kelola program kerja tiap divisi, pantau progres tugas, arsip dokumen, hingga koordinasi harian dalam satu dashboard terpusat.
+                    </p>
+                </div>
+
+                <div class="relative z-10 flex items-center justify-between text-[11px] text-slate-400 border-t border-white/10 pt-4">
+                    <span>Periode 2026/2027</span>
+                    <span class="font-semibold text-white">Kabinet ATHARVA</span>
+                </div>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
+                <div class="md:hidden flex items-center gap-3 mb-6">
+                    <div class="w-11 h-11 bg-obsidian rounded-2xl p-2 flex items-center justify-center">
+                        <img src="/logo.png" alt="Logo ATHARVA" class="w-full h-full object-contain" onerror="handleLogoError(this)">
+                    </div>
+                    <div>
+                        <h1 class="font-extrabold text-base text-slate-900">ATHARVA System</h1>
+                        <p class="text-[11px] text-slate-500">OSIS MAN 6 Jakarta • 2026/2027</p>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Selamat Datang</h1>
+                    <p class="text-xs text-slate-500 mt-1">Masuk menggunakan username dan password pengurus Anda.</p>
+                </div>
+
+                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-700">Username</label>
+                        <div class="relative">
+                            <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                            <input id="login-username" type="text" placeholder="Contoh: rey, fajar, nadia" required autocomplete="username" class="w-full pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-atharva-600 transition">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-slate-700">Password</label>
+                        <div class="relative">
+                            <i class="ph ph-lock-key absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                            <input id="login-password" type="password" placeholder="Masukkan password (123)" required autocomplete="current-password" class="w-full pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:ring-4 focus:ring-blue-500/10 focus:border-atharva-600 transition">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 px-4 bg-obsidian hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-bold rounded-2xl shadow-lg shadow-slate-900/15 transition flex items-center justify-center gap-2 mt-2">
+                        <span>Masuk ke Workspace</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+
+                    <div class="pt-5 border-t border-slate-100">
+                        <p class="text-[11px] font-semibold text-slate-500 mb-2.5">Pilih cepat akun dummy (password: <span class="font-mono font-bold text-atharva-600">123</span>)</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                            <button type="button" onclick="fillDemoLogin('rey')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
+                                <span class="block font-bold">rey</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Ketua OSIS</span>
+                            </button>
+                            <button type="button" onclick="fillDemoLogin('raisya')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
+                                <span class="block font-bold">raisya</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Wakil Ketua</span>
+                            </button>
+                            <button type="button" onclick="fillDemoLogin('fajar')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
+                                <span class="block font-bold">fajar</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Kreatif</span>
+                            </button>
+                            <button type="button" onclick="fillDemoLogin('nadia')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
+                                <span class="block font-bold">nadia</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Humas</span>
+                            </button>
+                            <button type="button" onclick="fillDemoLogin('bintang')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
+                                <span class="block font-bold">bintang</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Administrasi</span>
+                            </button>
+                            <button type="button" onclick="fillDemoLogin('aisyah')" class="p-2 rounded-xl bg-slate-50 hover:bg-obsidian hover:text-white border border-slate-200/80 transition text-left group">
+                                <span class="block font-bold">aisyah</span>
+                                <span class="text-[10px] text-slate-400 group-hover:text-slate-300">Pendanaan</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP SHELL ==================== -->
+    <div id="app-shell" class="hidden min-h-screen flex bg-editorial">
+        
+        <!-- SIDEBAR NAVIGATION (DESKTOP FLOATING RAIL) -->
+        <aside id="sidebar" class="hidden lg:flex sticky top-4 left-4 z-40 h-[calc(100vh-2rem)] my-4 ml-4 w-64 bg-white/95 backdrop-blur-xl rounded-[28px] text-slate-600 flex-col shrink-0 border border-slate-200/80 shadow-bento">
+            
+            <!-- Brand Header -->
+            <div class="h-20 px-5 flex items-center gap-3 border-b border-slate-100 shrink-0">
+                <div class="w-10 h-10 bg-obsidian rounded-2xl p-2 shadow-sm flex items-center justify-center shrink-0">
+                    <img src="/logo.png" alt="Logo OSIS" class="w-full h-full object-contain" onerror="handleLogoError(this)">
+                </div>
+                <div class="truncate">
+                    <p class="font-extrabold text-sm text-slate-900 leading-tight tracking-tight truncate">ATHARVA</p>
+                    <p class="text-[11px] text-slate-400 font-medium">OSIS MAN 6 JKT</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 overflow-y-auto px-3.5 py-5 space-y-6 text-[13px]">
+                
+                <!-- UTAMA -->
+                <div>
+                    <p class="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Utama</p>
+                    <ul class="space-y-1">
+                        <li><button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-squares-four text-lg"></i> Beranda</button></li>
+                        <li><button onclick="navigate('proker')" data-nav="proker" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-rocket-launch text-lg"></i> Program Kerja</button></li>
+                        <li><button onclick="navigate('tasks')" data-nav="tasks" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-clipboard-text text-lg"></i> Tugas</button></li>
+                        <li><button onclick="navigate('pengurus')" data-nav="pengurus" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-users text-lg"></i> Pengurus OSIS</button></li>
+                        <li><button onclick="navigate('divisi')" data-nav="divisi" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-folders text-lg"></i> Divisi Workspace</button></li>
+                        <li><button onclick="navigate('kalender')" data-nav="kalender" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-calendar-dots text-lg"></i> Kalender</button></li>
+                        <!-- EXTERNAL LINK: KAS OSIS (/kas.html) -->
+                        <li>
+                            <a href="/kas.html" class="w-full flex items-center justify-between px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900 text-slate-600">
+                                <span class="flex items-center gap-3"><i class="ph ph-wallet text-lg"></i> Kas OSIS</span>
+                                <i class="ph ph-arrow-up-right text-xs text-slate-400"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- KOMUNIKASI & ARSIP -->
+                <div>
+                    <p class="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Administrasi</p>
+                    <ul class="space-y-1">
+                        <li><button onclick="navigate('pengumuman')" data-nav="pengumuman" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-megaphone text-lg"></i> Pengumuman</button></li>
+                        <li><button onclick="navigate('notulen')" data-nav="notulen" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-note-pencil text-lg"></i> Notulen Rapat</button></li>
+                        <li><button onclick="navigate('dokumen')" data-nav="dokumen" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-file-text text-lg"></i> Pusat Dokumen</button></li>
+                        <li><button onclick="navigate('inventaris')" data-nav="inventaris" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-package text-lg"></i> Inventaris</button></li>
+                        <li><button onclick="navigate('laporan')" data-nav="laporan" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-chart-line-up text-lg"></i> Laporan</button></li>
+                        <li><button onclick="navigate('pengaturan')" data-nav="pengaturan" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-gear text-lg"></i> Pengaturan</button></li>
+                        <li><button onclick="navigate('profil')" data-nav="profil" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-user-circle text-lg"></i> Profil</button></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- User Profile Footer -->
+            <div class="p-3.5 border-t border-slate-100 shrink-0">
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="user-avatar" class="w-8 h-8 rounded-lg bg-atharva-600 text-white font-semibold text-xs flex items-center justify-center shrink-0">SA</div>
+                        <div class="truncate">
+                            <p id="user-name" class="text-xs font-semibold text-slate-900 truncate">Super Admin</p>
+                            <p id="user-role-label" class="text-[11px] text-slate-500 truncate">Full Access</p>
+                        </div>
+                    </div>
+                    <button onclick="handleLogout()" title="Keluar" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition">
+                        <i class="ph ph-sign-out text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="flex-1 flex flex-col min-w-0">
+            
+            <!-- TOP BAR (FLOATING HEADER) -->
+            <header class="sticky top-0 z-20 h-16 px-4 sm:px-6 flex items-center justify-between gap-4 bg-editorial/85 backdrop-blur-md">
+                <div class="flex items-center gap-3 min-w-0">
+                    <!-- Mobile logo -->
+                    <div class="lg:hidden w-9 h-9 bg-obsidian rounded-xl p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+                        <img src="/logo.png" alt="Logo" class="w-full h-full object-contain" onerror="handleLogoError(this)">
+                    </div>
+                    <h2 id="page-title" class="text-lg font-extrabold text-slate-900 tracking-tight truncate">Beranda</h2>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <!-- Notifications Button -->
+                    <div class="relative">
+                        <button onclick="toggleNotifDropdown()" class="w-10 h-10 bg-white border border-slate-200/80 shadow-soft text-slate-600 hover:text-slate-900 rounded-xl relative transition flex items-center justify-center">
+                            <i class="ph ph-bell text-lg"></i>
+                            <span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-rose-500 rounded-full ring-2 ring-white"></span>
+                        </button>
+                        <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/60 overflow-hidden z-50">
+                            <div class="px-4 py-3 border-b border-slate-100 flex justify-between items-center">
+                                <span class="text-xs font-semibold text-slate-900">Notifikasi</span>
+                                <span class="text-[10px] font-medium bg-atharva-50 text-atharva-600 px-2 py-0.5 rounded-full">3 baru</span>
+                            </div>
+                            <div class="divide-y divide-slate-100 max-h-64 overflow-y-auto text-xs">
+                                <div class="p-3.5 hover:bg-slate-50 transition">
+                                    <p class="font-semibold text-slate-900">Deadline Proposal SPEKTRA</p>
+                                    <p class="text-slate-500 text-[11px] mt-0.5">Tersisa 2 hari lagi untuk finalisasi RAB.</p>
+                                </div>
+                                <div class="p-3.5 hover:bg-slate-50 transition">
+                                    <p class="font-semibold text-slate-900">Undangan Rapat Pleno</p>
+                                    <p class="text-slate-500 text-[11px] mt-0.5">Rabu, 23 Des 2026 pukul 15.30 WIB.</p>
+                                </div>
+                                <div class="p-3.5 hover:bg-slate-50 transition">
+                                    <p class="font-semibold text-slate-900">Status Proker Diperbarui</p>
+                                    <p class="text-slate-500 text-[11px] mt-0.5">ASA telah ditandai Selesai.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RBAC Role Badge -->
+                    <span id="topbar-role-badge" class="hidden sm:inline-flex items-center text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full">
+                        Super Admin
+                    </span>
+                </div>
+            </header>
+
+            <!-- DYNAMIC CONTENT AREA -->
+            <main id="content-area" class="flex-1 p-4 sm:p-6 pb-28 lg:pb-8 max-w-7xl w-full mx-auto"></main>
+        </div>
+
+        <!-- ==================== MOBILE BOTTOM NAVIGATION (DARK GLASS FLOATING DOCK) ==================== -->
+        <div class="lg:hidden fixed bottom-3 inset-x-3 z-30 pointer-events-none">
+            <nav class="pointer-events-auto max-w-md mx-auto bg-obsidian/95 backdrop-blur-xl border border-white/10 rounded-[28px] shadow-float px-2 pb-[env(safe-area-inset-bottom)]">
+                <div class="grid grid-cols-5 items-center h-16">
+                    <!-- Beranda -->
+                    <button onclick="navigate('dashboard')" data-bottom-nav="dashboard" class="bottom-nav-btn flex flex-col items-center justify-center h-12 rounded-2xl gap-0.5 text-slate-400 transition active:scale-95">
+                        <i class="ph-bold ph-house text-[20px]"></i>
+                        <span class="text-[10px] font-semibold">Beranda</span>
+                    </button>
+
+                    <!-- Proker -->
+                    <button onclick="navigate('proker')" data-bottom-nav="proker" class="bottom-nav-btn flex flex-col items-center justify-center h-12 rounded-2xl gap-0.5 text-slate-400 transition active:scale-95">
+                        <i class="ph-bold ph-rocket-launch text-[20px]"></i>
+                        <span class="text-[10px] font-semibold">Proker</span>
+                    </button>
+
+                    <!-- Center Floating Button (Tugas) -->
+                    <div class="flex flex-col items-center justify-center -mt-7">
+                        <button onclick="navigate('tasks')" data-bottom-nav="tasks" class="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-white shadow-[0_10px_28px_-4px_rgba(59,130,246,0.65)] ring-4 ring-[#f3f5f9] flex items-center justify-center transition active:scale-90 hover:brightness-110">
+                            <i class="ph-bold ph-clipboard-text text-2xl"></i>
+                        </button>
+                        <span class="text-[10px] font-bold text-white mt-1">Tugas</span>
+                    </div>
+
+                    <!-- Kas OSIS -->
+                    <a href="/kas.html" class="flex flex-col items-center justify-center h-12 rounded-2xl gap-0.5 text-slate-400 hover:text-white transition active:scale-95">
+                        <i class="ph-bold ph-wallet text-[20px]"></i>
+                        <span class="text-[10px] font-semibold">Kas</span>
+                    </a>
+
+                    <!-- Profil (Kanan) -->
+                    <button onclick="navigate('profil')" data-bottom-nav="profil" class="bottom-nav-btn flex flex-col items-center justify-center h-12 rounded-2xl gap-0.5 text-slate-400 transition active:scale-95">
+                        <i class="ph-bold ph-user-circle text-[20px]"></i>
+                        <span class="text-[10px] font-semibold">Profil</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ==================== GLOBAL MODAL ==================== -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                <h3 id="modal-title" class="font-bold text-slate-900 text-sm">Modal Title</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-900 hover:bg-slate-100 p-1 rounded-lg transition">
+                    <i class="ph-bold ph-x text-base"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 max-h-[75vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        // Fallback jika /logo.png gagal dimuat
+        function handleLogoError(imgEl) {
+            if (imgEl.dataset.fallbackApplied) return;
+            imgEl.dataset.fallbackApplied = 'true';
+            imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 115">
+                    <path d="M50 5 L92 18 L86 68 C82 90 66 104 50 112 C34 104 18 90 14 68 L8 18 Z" fill="#b8d8ff" stroke="#111" stroke-width="5"/>
+                    <path d="M24 30 C16 55 24 82 50 96 C76 82 84 55 76 30" fill="none" stroke="#0b6623" stroke-width="6" stroke-linecap="round"/>
+                    <text x="50" y="60" font-family="Arial, sans-serif" font-weight="900" font-size="28" fill="#ffffff" stroke="#0b6623" stroke-width="1.5" text-anchor="middle">OSIS</text>
+                    <text x="50" y="80" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#111111" text-anchor="middle">MAN 6 JKT</text>
+                </svg>`
+            );
+        }
+
+        // --- DUMMY ACCOUNTS (Username & Password) ---
+        const ACCOUNTS = {
+            rey:     { username: 'rey', password: '123', name: 'Rey', initials: 'RY', label: 'Ketua OSIS', divisi: 'BPH', canEditAll: true, canManageUsers: true, canViewKas: true },
+            raisya:  { username: 'raisya', password: '123', name: 'Raisya', initials: 'RS', label: 'Wakil Ketua OSIS', divisi: 'BPH', canEditAll: true, canManageUsers: false, canViewKas: true },
+            bintang: { username: 'bintang', password: '123', name: 'Bintang', initials: 'BT', label: 'Sekretaris', divisi: 'Administrasi', canEditAll: false, canManageUsers: false, canViewKas: false },
+            aisyah:  { username: 'aisyah', password: '123', name: 'Aisyah', initials: 'AS', label: 'Bendahara', divisi: 'Pendanaan', canEditAll: false, canManageUsers: false, canViewKas: true },
+            fajar:   { username: 'fajar', password: '123', name: 'Fajar', initials: 'FJ', label: 'Koordinator Divisi', divisi: 'Kreatif', canEditAll: false, canManageUsers: false, canViewKas: false },
+            nadia:   { username: 'nadia', password: '123', name: 'Nadia', initials: 'ND', label: 'Anggota OSIS', divisi: 'Humas', canEditAll: false, canManageUsers: false, canViewKas: false }
+        };
+
+        let currentUser = ACCOUNTS.rey;
+        let currentRoute = 'dashboard';
+        let progressChartInstance = null;
+
+        function fillDemoLogin(username) {
+            document.getElementById('login-username').value = username;
+            document.getElementById('login-password').value = '123';
+        }
+
+        // --- IN-MEMORY STATE ---
+        const STATE = {
+            pengurus: [
+                { id: 1, nama: 'Rey', jabatan: 'Ketua OSIS', divisi: 'BPH', kontak: '0812-3456-7801', status: 'Aktif', tahun: '2026/2027' },
+                { id: 2, nama: 'Raisya', jabatan: 'Wakil Ketua OSIS', divisi: 'BPH', kontak: '0812-3456-7802', status: 'Aktif', tahun: '2026/2027' },
+                { id: 3, nama: 'Bintang', jabatan: 'Sekretaris I', divisi: 'Administrasi', kontak: '0812-3456-7803', status: 'Aktif', tahun: '2026/2027' },
+                { id: 4, nama: 'Shafa', jabatan: 'Sekretaris II', divisi: 'Administrasi', kontak: '0812-3456-7804', status: 'Aktif', tahun: '2026/2027' },
+                { id: 5, nama: 'Aisyah', jabatan: 'Bendahara I', divisi: 'Pendanaan', kontak: '0812-3456-7805', status: 'Aktif', tahun: '2026/2027' },
+                { id: 6, nama: 'Nibroos', jabatan: 'Bendahara II', divisi: 'Pendanaan', kontak: '0812-3456-7806', status: 'Aktif', tahun: '2026/2027' },
+                { id: 7, nama: 'Fajar', jabatan: 'Koordinator', divisi: 'Kreatif', kontak: '0812-3456-7807', status: 'Aktif', tahun: '2026/2027' },
+                { id: 8, nama: 'Nadia', jabatan: 'Anggota', divisi: 'Humas', kontak: '0812-3456-7808', status: 'Aktif', tahun: '2026/2027' },
+            ],
+            proker: [
+                {
+                    id: 1,
+                    nama: 'ASA (Aksi Sebar Asih)',
+                    deskripsi: 'Open donasi barang layak pakai untuk panti asuhan sebagai bentuk kepedulian sosial.',
+                    divisi: 'Keagamaan',
+                    ketua: 'Raisya',
+                    tanggal: '15 Nov 2026',
+                    anggaran: 'Rp 3.500.000',
+                    progres: 100,
+                    status: 'Selesai',
+                    evaluasi: 'Berjalan lancar, terkumpul 120 paket barang layak pakai.'
+                },
+                {
+                    id: 2,
+                    nama: 'SPEKTRA',
+                    deskripsi: 'Studi Pertukaran dan Kolaborasi Antar Sekolah untuk menghasilkan inovasi program baru.',
+                    divisi: 'Humas',
+                    ketua: 'Nadia',
+                    tanggal: '20 Jan 2027',
+                    anggaran: 'Rp 8.000.000',
+                    progres: 65,
+                    status: 'Berjalan',
+                    evaluasi: 'Sedang dalam tahap finalisasi MoU sekolah mitra.'
+                },
+                {
+                    id: 3,
+                    nama: 'Student Development',
+                    deskripsi: 'Seminar dan workshop pengembangan soft skills serta persiapan perkuliahan dan karier.',
+                    divisi: 'Kreatif',
+                    ketua: 'Fajar',
+                    tanggal: '14 Feb 2027',
+                    anggaran: 'Rp 6.500.000',
+                    progres: 40,
+                    status: 'Berjalan',
+                    evaluasi: 'Kurasi pembicara dan desain poster sedang berlangsung.'
+                },
+                {
+                    id: 4,
+                    nama: 'Digitalisasi Arsip & Surat',
+                    deskripsi: 'Pengelolaan seluruh surat keluar-masuk, proposal, dan notulen secara terpusat.',
+                    divisi: 'Administrasi',
+                    ketua: 'Bintang',
+                    tanggal: '30 Des 2026',
+                    anggaran: 'Rp 500.000',
+                    progres: 80,
+                    status: 'Berjalan',
+                    evaluasi: 'Format penomoran surat 2026/2027 sudah selesai distandarisasi.'
+                },
+                {
+                    id: 5,
+                    nama: 'ATHARVA Merch & Fundraise',
+                    deskripsi: 'Produksi dan penjualan merchandise resmi OSIS untuk mendukung kas kegiatan.',
+                    divisi: 'Pendanaan',
+                    ketua: 'Aisyah',
+                    tanggal: '10 Jan 2027',
+                    anggaran: 'Rp 2.000.000',
+                    progres: 55,
+                    status: 'Berjalan',
+                    evaluasi: 'Pre-order batch 1 sudah dibuka untuk seluruh kelas.'
+                }
+            ],
+            tasks: [
+                { id: 101, judul: 'Finalisasi RAB SPEKTRA', deskripsi: 'Cek ulang estimasi konsumsi & transportasi.', pic: 'Aisyah', deadline: '23 Des 2026', prioritas: 'Tinggi', status: 'In Progress' },
+                { id: 102, judul: 'Desain Poster Student Development', deskripsi: 'Ukuran IG Feed & Story.', pic: 'Fajar', deadline: '26 Des 2026', prioritas: 'Sedang', status: 'To Do' },
+                { id: 103, judul: 'Surat Undangan Sekolah Mitra', deskripsi: 'Kirim ke 3 sekolah tujuan SPEKTRA.', pic: 'Bintang', deadline: '24 Des 2026', prioritas: 'Tinggi', status: 'Review', bukti: 'Surat_Undangan_SPEKTRA.pdf' },
+                { id: 104, judul: 'LPJ Kegiatan ASA', deskripsi: 'Rekapitulasi foto dan bukti donasi.', pic: 'Shafa', deadline: '10 Des 2026', prioritas: 'Rendah', status: 'Done', bukti: 'LPJ_ASA_Final.pdf' },
+                { id: 105, judul: 'Publikasi Dokumentasi ASA', deskripsi: 'Upload reels ke Instagram resmi ATHARVA.', pic: 'Nadia', deadline: '22 Des 2026', prioritas: 'Sedang', status: 'Review', bukti: 'Reels_ASA_Preview.mp4' },
+            ],
+            dokumen: [
+                { nama: 'Proposal Kegiatan SPEKTRA 2027.pdf', kategori: 'Proposal', divisi: 'Humas', akses: 'Semua Pengurus', tanggal: '18 Des 2026' },
+                { nama: 'LPJ ASA (Aksi Sebar Asih).pdf', kategori: 'LPJ', divisi: 'Administrasi', akses: 'Semua Pengurus', tanggal: '12 Des 2026' },
+                { nama: 'Notulen Rapat Pleno #4.docx', kategori: 'Notulen', divisi: 'Administrasi', akses: 'BPH & Koor', tanggal: '15 Des 2026' },
+                { nama: 'Juknis Student Development.pdf', kategori: 'Juknis', divisi: 'Kreatif', akses: 'Semua Pengurus', tanggal: '19 Des 2026' },
+            ],
+            inventaris: [
+                { nama: 'HT (Handy Talky) Baofeng', jumlah: 12, kondisi: 'Baik', lokasi: 'Lemari Ruang OSIS', pic: 'Nibroos', status: 'Tersedia' },
+                { nama: 'Megaphone Toa', jumlah: 2, kondisi: 'Baik', lokasi: 'Gudang Sekre', pic: 'Fajar', status: 'Dipinjam' },
+                { nama: 'Banner Stand (X-Banner)', jumlah: 4, kondisi: 'Cukup', lokasi: 'Lemari Ruang OSIS', pic: 'Nadia', status: 'Tersedia' },
+                { nama: 'Proyektor Portable', jumlah: 1, kondisi: 'Baik', lokasi: 'Loker BPH', pic: 'Rey', status: 'Tersedia' },
+            ],
+            pengumuman: [
+                { judul: 'Rapat Pleno Akhir Tahun', isi: 'Seluruh pengurus OSIS wajib hadir pada Rabu, 23 Des 2026 pukul 15.30 di Ruang OSIS.', penulis: 'Rey (Ketua)', tanggal: '20 Des 2026', penting: true },
+                { judul: 'Batas Pengumpulan Revisi LPJ ASA', isi: 'Bagi divisi terkait, harap mengunggah dokumentasi tambahan ke Pusat Dokumen sebelum Jumat.', penulis: 'Bintang (Sekretaris)', tanggal: '18 Des 2026', penting: false },
+            ],
+            auditLog: [
+                { waktu: '21 Des 2026, 08:45', user: 'Bintang', aksi: 'Mengunggah dokumen Proposal Kegiatan SPEKTRA 2027.pdf' },
+                { waktu: '20 Des 2026, 16:10', user: 'Rey', aksi: 'Memperbarui status proker ASA menjadi Selesai' },
+                { waktu: '19 Des 2026, 14:22', user: 'Aisyah', aksi: 'Menambahkan tugas Finalisasi RAB SPEKTRA' },
+            ]
+        };
+
+        // --- AUTHENTICATION ---
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value.trim();
+            const account = ACCOUNTS[username];
+
+            if (!account || account.password !== password) {
+                showToast('Username atau password salah. Coba akun dummy (pass: 123).', 'error');
+                return;
+            }
+
+            currentUser = account;
+            
+            document.getElementById('user-avatar').textContent = currentUser.initials;
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('user-role-label').textContent = currentUser.label;
+            document.getElementById('topbar-role-badge').textContent = `${currentUser.label} · ${currentUser.divisi}`;
+            
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+            
+            showToast(`Selamat datang, ${currentUser.name}`, 'success');
+            navigate('dashboard');
+        }
+
+        function handleLogout() {
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            document.getElementById('login-form').reset();
+            showToast('Sesi login telah diakhiri', 'info');
+        }
+
+        // --- NAVIGATION ---
+        const PAGE_TITLES = {
+            dashboard: 'Beranda',
+            pengurus: 'Pengurus OSIS',
+            proker: 'Program Kerja',
+            tasks: 'Tugas',
+            divisi: 'Divisi Workspace',
+            kalender: 'Kalender Internal',
+            pengumuman: 'Pengumuman',
+            notulen: 'Notulen Rapat',
+            dokumen: 'Pusat Dokumen',
+            inventaris: 'Inventaris',
+            laporan: 'Evaluasi & Laporan',
+            pengaturan: 'Pengaturan & Keamanan',
+            profil: 'Profil Saya'
+        };
+
+        function navigate(route) {
+            currentRoute = route;
+            document.getElementById('page-title').textContent = PAGE_TITLES[route] || 'Beranda';
+            
+            // Highlight active sidebar button
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === route) {
+                    btn.classList.add('bg-obsidian', 'text-white', 'font-semibold', 'shadow-sm');
+                    btn.classList.remove('hover:bg-slate-50', 'hover:text-slate-900');
+                } else {
+                    btn.classList.remove('bg-obsidian', 'text-white', 'font-semibold', 'shadow-sm');
+                    btn.classList.add('hover:bg-slate-50', 'hover:text-slate-900');
+                }
+            });
+
+            // Highlight active bottom nav button (mobile dark dock)
+            document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+                if (btn.dataset.bottomNav === route) {
+                    btn.classList.add('text-white', 'bg-white/10');
+                    btn.classList.remove('text-slate-400');
+                } else {
+                    btn.classList.remove('text-white', 'bg-white/10');
+                    btn.classList.add('text-slate-400');
+                }
+            });
+
+            renderView(route);
+        }
+
+        function toggleNotifDropdown() {
+            document.getElementById('notif-dropdown').classList.toggle('hidden');
+        }
+
+        // --- VIEW RENDERER ---
+        function renderView(route) {
+            const container = document.getElementById('content-area');
+            switch (route) {
+                case 'dashboard': container.innerHTML = viewDashboard(); initDashboardChart(); break;
+                case 'pengurus':  container.innerHTML = viewPengurus(); break;
+                case 'proker':    container.innerHTML = viewProker(); break;
+                case 'tasks':     container.innerHTML = viewTasks(); break;
+                case 'divisi':    container.innerHTML = viewDivisi(); break;
+                case 'kalender':  container.innerHTML = viewKalender(); break;
+                case 'pengumuman':container.innerHTML = viewPengumuman(); break;
+                case 'notulen':   container.innerHTML = viewNotulen(); break;
+                case 'dokumen':   container.innerHTML = viewDokumen(); break;
+                case 'inventaris':container.innerHTML = viewInventaris(); break;
+                case 'laporan':   container.innerHTML = viewLaporan(); break;
+                case 'pengaturan':container.innerHTML = viewPengaturan(); break;
+                case 'profil':    container.innerHTML = viewProfil(); break;
+                default: container.innerHTML = viewDashboard();
+            }
+        }
+
+        // --- 1. DASHBOARD UTAMA ---
+        function viewDashboard() {
+            const totalProker = STATE.proker.length;
+            const prokerBerjalan = STATE.proker.filter(p => p.status === 'Berjalan').length;
+            const prokerSelesaiCount = STATE.proker.filter(p => p.status === 'Selesai').length;
+            const taskPending = STATE.tasks.filter(t => t.status !== 'Done').length;
+            const taskReview = STATE.tasks.filter(t => t.status === 'Review').length;
+            const myTasks = STATE.tasks.filter(t => t.status !== 'Done').slice(0, 4);
+
+            return `
+            <div class="view-section space-y-5">
+                <!-- Editorial Hero Banner -->
+                <div class="bg-gradient-to-br from-obsidian via-slate-900 to-atharva-700 text-white rounded-[28px] p-6 sm:p-8 shadow-bento relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-56 h-56 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-white/10 border border-white/15 px-3 py-1 rounded-full text-blue-200 mb-3">
+                                Divisi ${currentUser.divisi} • ${currentUser.label}
+                            </span>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Halo, ${currentUser.name}</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-lg">Pantau progres program kerja, selesaikan tugas yang mendekati deadline, dan kelola kegiatan OSIS MAN 6 Jakarta.</p>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <button onclick="navigate('tasks')" class="px-4 py-2.5 bg-white text-obsidian hover:bg-blue-50 text-xs font-bold rounded-2xl shadow-sm transition flex items-center gap-1.5">
+                                <i class="ph-bold ph-clipboard-text"></i> Buka Tugas
+                            </button>
+                            <a href="/kas.html" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-2xl border border-white/15 transition flex items-center gap-1.5">
+                                <i class="ph ph-wallet"></i> Kas OSIS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deadline Tugas & Highlight Proker per Divisi -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-soft">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-semibold text-slate-900 text-sm">Tugas Mendekati Deadline</h4>
+                            <button onclick="navigate('tasks')" class="text-xs font-medium text-atharva-600 hover:underline">Kelola Tugas</button>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${myTasks.map(t => `
+                                <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-100 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-semibold text-slate-900 truncate">${t.judul}</p>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">PIC: ${t.pic} • ${t.deadline}</p>
+                                    </div>
+                                    <span class="shrink-0 text-[10px] font-semibold px-2.5 py-1 rounded-full ${t.status === 'Review' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700'}">${t.status === 'Review' ? 'Direview' : t.status}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-soft">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-semibold text-slate-900 text-sm">Progres Program per Divisi</h4>
+                            <button onclick="navigate('proker')" class="text-xs font-medium text-atharva-600 hover:underline">Semua</button>
+                        </div>
+                        <div class="space-y-3.5">
+                            ${STATE.proker.slice(0, 4).map(p => `
+                                <div>
+                                    <div class="flex items-center justify-between text-xs mb-1">
+                                        <span class="font-medium text-slate-800 truncate">${p.nama} <span class="text-[10px] text-slate-400">(${p.divisi})</span></span>
+                                        <span class="font-bold text-slate-900">${p.progres}%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div class="h-full ${p.progres === 100 ? 'bg-emerald-500' : 'bg-atharva-600'} rounded-full" style="width:${p.progres}%"></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Announcements & Activity -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-soft">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-semibold text-slate-900 text-sm">Pengumuman Terbaru</h4>
+                            <button onclick="navigate('pengumuman')" class="text-xs font-medium text-atharva-600 hover:underline">Semua</button>
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                            ${STATE.pengumuman.map(p => `
+                                <div class="py-3 first:pt-0 last:pb-0">
+                                    <p class="text-xs font-semibold text-slate-900">${p.judul}</p>
+                                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">${p.isi}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-soft">
+                        <h4 class="font-semibold text-slate-900 text-sm mb-4">Aktivitas Terbaru</h4>
+                        <div class="divide-y divide-slate-100">
+                            ${STATE.auditLog.map(log => `
+                                <div class="py-3 first:pt-0 last:pb-0 flex items-start gap-3">
+                                    <div class="w-2 h-2 rounded-full bg-atharva-500 mt-1.5 shrink-0"></div>
+                                    <div>
+                                        <p class="text-xs text-slate-700"><span class="font-semibold text-slate-900">${log.user}</span> ${log.aksi}</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">${log.waktu}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function initDashboardChart() {
+            const ctx = document.getElementById('progressChart');
+            if (!ctx) return;
+            if (progressChartInstance) progressChartInstance.destroy();
+            progressChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: STATE.proker.map(p => p.nama),
+                    datasets: [{
+                        label: 'Progres (%)',
+                        data: STATE.proker.map(p => p.progres),
+                        backgroundColor: ['#10b981', '#234794', '#6366f1'],
+                        borderRadius: 10,
+                        barThickness: 36
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, max: 100, grid: { color: '#f1f5f9' }, border: { display: false } },
+                        x: { grid: { display: false }, border: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // --- 2. MANAJEMEN PENGURUS ---
+        function viewPengurus() {
+            return `
+            <div class="view-section bg-white border border-slate-200/80 rounded-2xl shadow-soft overflow-hidden">
+                <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">Data Pengurus OSIS</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Periode 2026/2027 • ${STATE.pengurus.length} Pengurus terdaftar</p>
+                    </div>
+                    <button onclick="openAddPengurusModal()" class="px-4 py-2 bg-atharva-600 hover:bg-atharva-700 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center gap-1.5 w-fit">
+                        <i class="ph-bold ph-plus"></i> Tambah Pengurus
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50/80 text-slate-500 border-b border-slate-200/80 uppercase tracking-wider text-[10px]">
+                            <tr>
+                                <th class="px-5 py-3.5 font-semibold">Nama Lengkap</th>
+                                <th class="px-5 py-3.5 font-semibold">Jabatan</th>
+                                <th class="px-5 py-3.5 font-semibold">Divisi</th>
+                                <th class="px-5 py-3.5 font-semibold">Kontak</th>
+                                <th class="px-5 py-3.5 font-semibold">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            ${STATE.pengurus.map(p => `
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="px-5 py-3.5 font-semibold text-slate-900">${p.nama}</td>
+                                    <td class="px-5 py-3.5 text-slate-600">${p.jabatan}</td>
+                                    <td class="px-5 py-3.5"><span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg font-medium">${p.divisi}</span></td>
+                                    <td class="px-5 py-3.5 text-slate-500">${currentUser.canManageUsers ? p.kontak : '••••••••••'}</td>
+                                    <td class="px-5 py-3.5"><span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full font-semibold">${p.status}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>`;
+        }
+
+        function openAddPengurusModal() {
+            if (!currentUser.canManageUsers) {
+                showToast('Akses ditolak: Hanya Super Admin & Ketua OSIS yang dapat menambah pengurus.', 'error');
+                return;
+            }
+            openModal('Tambah Pengurus OSIS', `
+                <form onsubmit="submitPengurus(event)" class="space-y-4 text-xs">
+                    <div><label class="block font-medium text-slate-700 mb-1">Nama Lengkap</label><input id="p-nama" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="block font-medium text-slate-700 mb-1">Jabatan</label><input id="p-jabatan" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
+                        <div><label class="block font-medium text-slate-700 mb-1">Divisi</label>
+                            <select id="p-divisi" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600">
+                                <option>BPH</option><option>Keagamaan</option><option>Administrasi</option>
+                                <option>Bela Negara</option><option>Humas</option><option>Kreatif</option>
+                                <option>Literasi Adiwiyata</option><option>Pendanaan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div><label class="block font-medium text-slate-700 mb-1">Kontak (WA)</label><input id="p-kontak" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
+                    <button type="submit" class="w-full py-2.5 bg-atharva-600 hover:bg-atharva-700 text-white font-semibold rounded-xl transition">Simpan Data</button>
+                </form>
+            `);
+        }
+
+        function submitPengurus(e) {
+            e.preventDefault();
+            STATE.pengurus.push({
+                id: Date.now(),
+                nama: document.getElementById('p-nama').value,
+                jabatan: document.getElementById('p-jabatan').value,
+                divisi: document.getElementById('p-divisi').value,
+                kontak: document.getElementById('p-kontak').value,
+                status: 'Aktif',
+                tahun: '2026/2027'
+            });
+            closeModal();
+            showToast('Pengurus baru berhasil ditambahkan', 'success');
+            renderView('pengurus');
+        }
+
+        // --- 4. TASK MANAGEMENT (KANBAN + FILTER PER AKUN + UPLOAD -> REVIEW -> ACC) ---
+        function viewTasks() {
+            const cols = ['To Do', 'In Progress', 'Review', 'Done'];
+            const canAcc = currentUser.canEditAll;
+            const visibleTasks = canAcc
+                ? STATE.tasks
+                : STATE.tasks.filter(t => t.pic.toLowerCase() === currentUser.name.toLowerCase());
+
+            return `
+            <div class="view-section space-y-5">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-soft">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-900">${canAcc ? 'Semua Tugas Pengurus' : `Tugas Saya (${currentUser.name} · ${currentUser.divisi})`}</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Upload bukti pengerjaan → status berubah jadi <strong class="text-amber-600">Sedang Direview</strong> → ACC hingga <strong class="text-emerald-600">Selesai</strong>.</p>
+                    </div>
+                    ${canAcc ? `
+                    <button onclick="openAddTaskModal()" class="px-4 py-2 bg-atharva-600 hover:bg-atharva-700 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-1.5 w-fit shrink-0 transition">
+                        <i class="ph-bold ph-plus"></i> Tugas Baru
+                    </button>` : ''}
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
+                    ${cols.map(col => {
+                        const items = visibleTasks.filter(t => t.status === col);
+                        const colLabel = col === 'Review' ? 'Sedang Direview' : col === 'Done' ? 'Selesai' : col;
+                        const dotColor = col === 'To Do' ? 'bg-slate-400' : col === 'In Progress' ? 'bg-blue-500' : col === 'Review' ? 'bg-amber-500' : 'bg-emerald-500';
+                        return `
+                        <div class="bg-slate-100/70 border border-slate-200/70 rounded-2xl p-3 space-y-3">
+                            <div class="flex items-center justify-between px-1.5 pt-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full ${dotColor}"></span>
+                                    <span class="text-xs font-bold text-slate-800">${colLabel}</span>
+                                </div>
+                                <span class="text-[11px] font-semibold bg-white border border-slate-200 px-2 py-0.5 rounded-full text-slate-600">${items.length}</span>
+                            </div>
+                            <div class="space-y-2.5">
+                                ${items.length === 0 ? `<p class="text-[11px] text-slate-400 text-center py-4">Tidak ada tugas</p>` : items.map(t => `
+                                    <div class="bg-white border border-slate-200/80 rounded-xl p-4 shadow-soft hover:border-slate-300 transition">
+                                        <div class="flex justify-between items-center gap-2 mb-2">
+                                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md ${t.prioritas === 'Tinggi' ? 'bg-red-50 text-red-600' : t.prioritas === 'Sedang' ? 'bg-amber-50 text-amber-600' : 'bg-slate-100 text-slate-600'}">${t.prioritas}</span>
+                                            <span class="text-[10px] text-slate-400 font-medium">${t.deadline}</span>
+                                        </div>
+                                        <h4 class="text-xs font-bold text-slate-900">${t.judul}</h4>
+                                        <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${t.deskripsi}</p>
+                                        ${t.bukti ? `<div class="text-[10px] font-medium text-atharva-600 bg-atharva-50 border border-atharva-100 px-2.5 py-1.5 rounded-lg mt-2.5 flex items-center gap-1.5 truncate"><i class="ph-bold ph-paperclip shrink-0"></i> <span class="truncate">${t.bukti}</span></div>` : ''}
+                                        <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                            <span class="text-[11px] font-medium text-slate-600 flex items-center gap-1"><i class="ph ph-user"></i> ${t.pic}</span>
+                                            ${col === 'To Do' || col === 'In Progress' ? `
+                                                <button onclick="openUploadTaskModal(${t.id})" class="text-[11px] font-semibold bg-atharva-600 text-white hover:bg-atharva-700 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition">
+                                                    <i class="ph-bold ph-upload-simple"></i> Upload
+                                                </button>
+                                            ` : col === 'Review' ? (canAcc ? `
+                                                <button onclick="accTask(${t.id})" class="text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition">
+                                                    <i class="ph-bold ph-check"></i> ACC
+                                                </button>
+                                            ` : `<span class="text-[10px] font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-md">Direview</span>`) : `
+                                                <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1"><i class="ph-bold ph-check-circle"></i> Selesai</span>
+                                            `}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            </div>`;
+        }
+
+        function openUploadTaskModal(id) {
+            const task = STATE.tasks.find(t => t.id === id);
+            if (!task) return;
+            openModal('Upload Bukti Tugas', `
+                <form onsubmit="submitUploadTask(event, ${id})" class="space-y-4 text-xs">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                        <p class="font-bold text-slate-900">${task.judul}</p>
+                        <p class="text-slate-500 mt-1">${task.deskripsi}</p>
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1.5">Pilih File Bukti (PDF, JPG, PNG, DOCX)</label>
+                        <input id="t-upload-file" type="file" required class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-atharva-50 file:text-atharva-600">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1.5">Catatan (Opsional)</label>
+                        <textarea id="t-upload-note" rows="2" placeholder="Tambahkan keterangan jika ada..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-atharva-600 hover:bg-atharva-700 text-white font-semibold rounded-xl transition">Kirim & Ajukan Review</button>
+                </form>
+            `);
+        }
+
+        function submitUploadTask(e, id) {
+            e.preventDefault();
+            const fileInput = document.getElementById('t-upload-file');
+            const task = STATE.tasks.find(t => t.id === id);
+            if (!task || !fileInput.files.length) return;
+
+            task.bukti = fileInput.files[0].name;
+            task.status = 'Review';
+            STATE.auditLog.unshift({
+                waktu: 'Baru saja',
+                user: currentUser.name,
+                aksi: `Mengunggah bukti untuk tugas "${task.judul}" (Sedang Direview)`
+            });
+            closeModal();
+            showToast(`Bukti terkirim! "${task.judul}" sekarang Sedang Direview.`, 'success');
+            renderView('tasks');
+        }
+
+        function accTask(id) {
+            const task = STATE.tasks.find(t => t.id === id);
+            if (!task) return;
+            task.status = 'Done';
+            STATE.auditLog.unshift({
+                waktu: 'Baru saja',
+                user: currentUser.name,
+                aksi: `Menyetujui (ACC) tugas "${task.judul}" hingga Selesai`
+            });
+            showToast(`Tugas "${task.judul}" di-ACC dan selesai!`, 'success');
+            renderView('tasks');
+        }
+
+        function openAddTaskModal() {
+            openModal('Tambah Tugas Baru', `
+                <form onsubmit="submitTask(event)" class="space-y-4 text-xs">
+                    <div><label class="block font-medium text-slate-700 mb-1">Judul Tugas</label><input id="t-judul" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
+                    <div><label class="block font-medium text-slate-700 mb-1">Deskripsi</label><textarea id="t-desc" required rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></textarea></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div><label class="block font-medium text-slate-700 mb-1">PIC</label><input id="t-pic" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
+                        <div><label class="block font-medium text-slate-700 mb-1">Deadline</label><input id="t-deadline" placeholder="28 Des 2026" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></div>
+                    </div>
+                    <div><label class="block font-medium text-slate-700 mb-1">Prioritas</label>
+                        <select id="t-prio" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600">
+                            <option>Tinggi</option><option>Sedang</option><option>Rendah</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-atharva-600 hover:bg-atharva-700 text-white font-semibold rounded-xl transition">Buat Tugas</button>
+                </form>
+            `);
+        }
+
+        function submitTask(e) {
+            e.preventDefault();
+            STATE.tasks.unshift({
+                id: Date.now(),
+                judul: document.getElementById('t-judul').value.trim(),
+                deskripsi: document.getElementById('t-desc').value.trim(),
+                pic: document.getElementById('t-pic').value.trim(),
+                deadline: document.getElementById('t-deadline').value.trim(),
+                prioritas: document.getElementById('t-prio').value,
+                status: 'To Do'
+            });
+            STATE.auditLog.unshift({
+                waktu: 'Baru saja',
+                user: currentUser.name,
+                aksi: `Menambahkan tugas baru "${document.getElementById('t-judul').value.trim()}"`
+            });
+            closeModal();
+            showToast('Tugas baru berhasil ditambahkan', 'success');
+            renderView('tasks');
+        }
+
+        // --- 5. DIVISI WORKSPACE ---
+        function viewDivisi() {
+            const isBPH = currentUser.canEditAll || currentUser.divisi === 'BPH';
+            const divisiList = ['BPH', 'Keagamaan', 'Administrasi', 'Humas', 'Kreatif', 'Pendanaan'];
+            const visibleDivisi = isBPH ? divisiList : [currentUser.divisi];
+
+            return `
+            <div class="view-section grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${visibleDivisi.map(div => {
+                    const anggota = STATE.pengurus.filter(p => p.divisi.toLowerCase() === div.toLowerCase());
+                    const prokers = STATE.proker.filter(p => p.divisi.toLowerCase() === div.toLowerCase());
+                    return `
+                    <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-obsidian bg-slate-100 px-3 py-1 rounded-full">${div}</span>
+                                <span class="text-[11px] text-slate-500">${anggota.length} pengurus</span>
+                            </div>
+                            <div class="space-y-2 mt-4 text-xs">
+                                <p class="font-semibold text-slate-700">Anggota:</p>
+                                <p class="text-slate-500">${anggota.length ? anggota.map(a => a.nama).join(', ') : 'Belum ada data'}</p>
+                                <p class="font-semibold text-slate-700 pt-2">Program Kerja:</p>
+                                <p class="text-slate-500">${prokers.length ? prokers.map(p => p.nama).join(', ') : 'Belum ada proker'}</p>
+                            </div>
+                        </div>
+                        <button onclick="setProkerFilter('${div}'); navigate('proker');" class="mt-5 w-full py-2 bg-slate-50 hover:bg-obsidian hover:text-white text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition">
+                            Lihat Proker ${div}
+                        </button>
+                    </div>`;
+                }).join('')}
+            </div>`;
+        }
+
+        // --- 6. KALENDER INTERNAL ---
+        function viewKalender() {
+            const events = [
+                ...STATE.tasks.map(t => ({ tanggal: t.deadline, judul: t.judul, tipe: 'Deadline Tugas', warna: 'bg-amber-50 text-amber-700' })),
+                ...STATE.proker.map(p => ({ tanggal: p.tanggal, judul: p.nama, tipe: 'Program Kerja', warna: 'bg-atharva-50 text-atharva-600' }))
+            ];
+            return `
+            <div class="view-section bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft space-y-4">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm">Kalender Internal OSIS</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Jadwal pelaksanaan program kerja dan tenggat waktu tugas.</p>
+                </div>
+                <div class="divide-y divide-slate-100">
+                    ${events.map(ev => `
+                        <div class="py-3.5 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-900">${ev.judul}</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">${ev.tanggal}</p>
+                            </div>
+                            <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full ${ev.warna}">${ev.tipe}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>`;
+        }
+
+        // --- 3. PROGRAM KERJA (SPESIFIK PER DIVISI) ---
+        let selectedProkerDivisi = 'Semua';
+
+        function setProkerFilter(div) {
+            selectedProkerDivisi = div;
+            renderView('proker');
+        }
+
+        function viewProker() {
+            const isBPH = currentUser.canEditAll || currentUser.divisi === 'BPH';
+            const divisiOptions = ['Semua', ...new Set(STATE.proker.map(p => p.divisi))];
+            const visibleProker = isBPH
+                ? (selectedProkerDivisi === 'Semua' ? STATE.proker : STATE.proker.filter(p => p.divisi === selectedProkerDivisi))
+                : STATE.proker.filter(p => p.divisi.toLowerCase() === currentUser.divisi.toLowerCase());
+
+            return `
+            <div class="view-section space-y-5">
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">${isBPH ? 'Program Kerja Seluruh Divisi' : `Program Kerja Divisi ${currentUser.divisi}`}</h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Menampilkan ${visibleProker.length} program kerja aktif & selesai.</p>
+                    </div>
+                    ${isBPH ? `
+                    <div class="flex flex-wrap gap-1.5">
+                        ${divisiOptions.map(div => `
+                            <button onclick="setProkerFilter('${div}')" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold transition ${selectedProkerDivisi === div ? 'bg-atharva-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${div}</button>
+                        `).join('')}
+                    </div>` : `<span class="text-[11px] font-semibold bg-atharva-50 text-atharva-600 px-3 py-1.5 rounded-full w-fit">Divisi ${currentUser.divisi}</span>`}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    ${visibleProker.length === 0 ? `
+                        <div class="col-span-full bg-white border border-slate-200/80 rounded-2xl p-10 text-center text-xs text-slate-400">
+                            Belum ada program kerja untuk divisi ini.
+                        </div>
+                    ` : visibleProker.map(p => `
+                        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft flex flex-col justify-between hover:border-slate-300 transition">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${p.status === 'Selesai' ? 'bg-emerald-50 text-emerald-700' : 'bg-atharva-50 text-atharva-600'}">${p.status}</span>
+                                    <span class="text-xs text-slate-400 font-medium">${p.tanggal}</span>
+                                </div>
+                                <h3 class="font-bold text-slate-900 text-base">${p.nama}</h3>
+                                <p class="text-xs text-slate-500 mt-2 leading-relaxed">${p.deskripsi}</p>
+                                
+                                <div class="mt-5 space-y-2 text-xs text-slate-600 pt-4 border-t border-slate-100">
+                                    <div class="flex justify-between"><span>Divisi PJ</span><span class="font-semibold text-slate-800">${p.divisi}</span></div>
+                                    <div class="flex justify-between"><span>Ketua Pelaksana</span><span class="font-semibold text-slate-800">${p.ketua}</span></div>
+                                    <div class="flex justify-between"><span>Anggaran</span><span class="font-semibold text-slate-800">${p.anggaran}</span></div>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <div class="flex justify-between text-xs font-medium mb-1.5">
+                                    <span class="text-slate-500">Progres</span>
+                                    <span class="text-slate-900 font-bold">${p.progres}%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full ${p.progres === 100 ? 'bg-emerald-500' : 'bg-atharva-600'} rounded-full transition-all" style="width:${p.progres}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>`;
+        }
+
+        // --- 7. KOMUNIKASI & ARSIP ---
+        function viewPengumuman() {
+            return `
+            <div class="view-section space-y-4">
+                ${STATE.pengumuman.map(p => `
+                    <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-soft">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-bold text-slate-900 text-sm">${p.judul}</h3>
+                            ${p.penting ? '<span class="text-[10px] font-semibold bg-red-50 text-red-600 px-2.5 py-0.5 rounded-full">Penting</span>' : ''}
+                        </div>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${p.isi}</p>
+                        <p class="text-[11px] text-slate-400 mt-3">${p.penulis} • ${p.tanggal}</p>
+                    </div>
+                `).join('')}
+            </div>`;
+        }
+
+        function viewNotulen() {
+            return `
+            <div class="view-section bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft">
+                <h3 class="font-bold text-slate-900 text-sm mb-1">Notulen Rapat Pleno #4</h3>
+                <p class="text-xs text-slate-500 mb-4">15 Desember 2026 • Ruang OSIS • Notulis: Bintang</p>
+                <div class="text-xs text-slate-700 space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100 leading-relaxed">
+                    <p><strong>1. Keputusan:</strong> Pelaksanaan SPEKTRA dijadwalkan pada 20 Januari 2027.</p>
+                    <p><strong>2. Tindak Lanjut:</strong> Bintang mengirimkan surat undangan ke 3 sekolah mitra (Deadline: 24 Des 2026).</p>
+                    <p><strong>3. Tindak Lanjut:</strong> Aisyah menyelesaikan finalisasi RAB (Deadline: 23 Des 2026).</p>
+                </div>
+            </div>`;
+        }
+
+        function viewDokumen() {
+            return `
+            <div class="view-section bg-white border border-slate-200/80 rounded-2xl shadow-soft overflow-hidden">
+                <div class="p-5 border-b border-slate-100 flex justify-between items-center">
+                    <h3 class="font-bold text-slate-900 text-sm">Pusat Dokumen Organisasi</h3>
+                    <button onclick="showToast('Fitur upload terhubung ke storage backend', 'info')" class="px-4 py-2 bg-atharva-600 text-white text-xs font-semibold rounded-xl">+ Upload</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50/80 text-slate-500 border-b border-slate-200/80 text-[10px] uppercase">
+                            <tr><th class="px-5 py-3.5">Nama File</th><th class="px-5 py-3.5">Kategori</th><th class="px-5 py-3.5">Divisi</th><th class="px-5 py-3.5">Akses</th><th class="px-5 py-3.5">Tanggal</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            ${STATE.dokumen.map(d => `
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="px-5 py-3.5 font-semibold text-atharva-600">${d.nama}</td>
+                                    <td class="px-5 py-3.5">${d.kategori}</td>
+                                    <td class="px-5 py-3.5">${d.divisi}</td>
+                                    <td class="px-5 py-3.5">${d.akses}</td>
+                                    <td class="px-5 py-3.5 text-slate-400">${d.tanggal}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>`;
+        }
+
+        function viewInventaris() {
+            return `
+            <div class="view-section bg-white border border-slate-200/80 rounded-2xl shadow-soft overflow-hidden">
+                <div class="p-5 border-b border-slate-100"><h3 class="font-bold text-slate-900 text-sm">Inventaris Organisasi</h3></div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50/80 text-slate-500 border-b border-slate-200/80 text-[10px] uppercase">
+                            <tr><th class="px-5 py-3.5">Nama Barang</th><th class="px-5 py-3.5">Jumlah</th><th class="px-5 py-3.5">Kondisi</th><th class="px-5 py-3.5">Lokasi</th><th class="px-5 py-3.5">PJ</th><th class="px-5 py-3.5">Status</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            ${STATE.inventaris.map(i => `
+                                <tr class="hover:bg-slate-50/80">
+                                    <td class="px-5 py-3.5 font-semibold text-slate-900">${i.nama}</td>
+                                    <td class="px-5 py-3.5">${i.jumlah}</td>
+                                    <td class="px-5 py-3.5">${i.kondisi}</td>
+                                    <td class="px-5 py-3.5">${i.lokasi}</td>
+                                    <td class="px-5 py-3.5">${i.pic}</td>
+                                    <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full font-semibold ${i.status === 'Tersedia' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${i.status}</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </div>`;
+        }
+
+        function viewLaporan() {
+            return `
+            <div class="view-section bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft space-y-5">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-slate-900 text-sm">Evaluasi & Laporan Kinerja</h3>
+                    <button onclick="showToast('Mengekspor rekapitulasi laporan ke PDF...', 'success')" class="px-4 py-2 bg-slate-900 text-white text-xs font-semibold rounded-xl flex items-center gap-1.5">
+                        <i class="ph-bold ph-download-simple"></i> Ekspor PDF
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100"><p class="text-xs text-slate-500">Penyelesaian Tugas</p><p class="text-2xl font-bold text-slate-900 mt-1">82%</p></div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100"><p class="text-xs text-slate-500">Rata-rata Progres Proker</p><p class="text-2xl font-bold text-slate-900 mt-1">68%</p></div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100"><p class="text-xs text-slate-500">Kehadiran Rapat</p><p class="text-2xl font-bold text-slate-900 mt-1">94%</p></div>
+                </div>
+            </div>`;
+        }
+
+        function viewPengaturan() {
+            return `
+            <div class="view-section bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft space-y-4">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm">Keamanan & Audit Log</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Pencatatan aktivitas penting pengguna di dalam sistem.</p>
+                </div>
+                <div class="divide-y divide-slate-100 border border-slate-200/80 rounded-xl overflow-hidden text-xs">
+                    ${STATE.auditLog.map(l => `
+                        <div class="p-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 bg-slate-50/50">
+                            <span><strong class="text-slate-900">${l.user}</strong> — ${l.aksi}</span>
+                            <span class="text-slate-400 text-[11px]">${l.waktu}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>`;
+        }
+
+        // --- 8. PROFIL SAYA ---
+        function viewProfil() {
+            const myTasks = STATE.tasks.filter(t => t.pic.toLowerCase() === currentUser.name.toLowerCase());
+            const doneCount = myTasks.filter(t => t.status === 'Done').length;
+            return `
+            <div class="view-section max-w-lg mx-auto space-y-4">
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-atharva-600 text-white font-bold text-xl flex items-center justify-center shadow-md shadow-atharva-600/20">
+                        ${currentUser.initials}
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg mt-3">${currentUser.name}</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">${currentUser.label}</p>
+                    <span class="inline-block mt-2.5 text-[11px] font-semibold bg-atharva-50 text-atharva-600 px-3 py-1 rounded-full">
+                        Divisi ${currentUser.divisi}
+                    </span>
+                </div>
+
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-soft divide-y divide-slate-100 text-xs">
+                    <div class="py-3 flex justify-between"><span class="text-slate-500">Username</span><span class="font-semibold text-slate-900 font-mono">${currentUser.username}</span></div>
+                    <div class="py-3 flex justify-between"><span class="text-slate-500">Divisi</span><span class="font-semibold text-slate-900">${currentUser.divisi}</span></div>
+                    <div class="py-3 flex justify-between"><span class="text-slate-500">Jabatan</span><span class="font-semibold text-slate-900">${currentUser.label}</span></div>
+                    <div class="py-3 flex justify-between"><span class="text-slate-500">Tugas Saya</span><span class="font-semibold text-slate-900">${myTasks.length} tugas (${doneCount} selesai)</span></div>
+                    <div class="py-3 flex justify-between"><span class="text-slate-500">Periode</span><span class="font-semibold text-slate-900">2026 / 2027</span></div>
+                </div>
+
+                <button onclick="handleLogout()" class="w-full py-3 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200/80 rounded-2xl text-xs font-semibold flex items-center justify-center gap-2 transition">
+                    <i class="ph-bold ph-sign-out text-base"></i> Keluar Akun (Logout)
+                </button>
+            </div>`;
+        }
+
+        function openModal(title, bodyHtml) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = bodyHtml;
+            const ov = document.getElementById('modal-overlay');
+            ov.classList.remove('hidden');
+            ov.classList.add('flex');
+        }
+
+        function closeModal() {
+            const ov = document.getElementById('modal-overlay');
+            ov.classList.add('hidden');
+            ov.classList.remove('flex');
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const colors = type === 'success' ? 'bg-slate-900 text-white border-emerald-500' : type === 'error' ? 'bg-red-600 text-white border-red-800' : 'bg-slate-900 text-white border-atharva-500';
+            el.className = `px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs font-medium pointer-events-auto transition-all duration-300 ${colors}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3000);
+        }
+
+        // Close notification dropdown on outside click
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('notif-dropdown');
+            if (dd && !e.target.closest('#notif-dropdown') && !e.target.closest('button[onclick="toggleNotifDropdown()"]')) {
+                dd.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
