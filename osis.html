@@ -1,4 +1,10 @@
-<!-- Fonts: Plus Jakarta Sans -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ATHARVA OSIS Management System — MAN 6 Jakarta</title>
+    <!-- Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -73,56 +79,46 @@
 </head>
 <body class="bg-editorial text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-atharva-600 selection:text-white">
 
-    <!-- ==================== LOGIN SCREEN (UNIQUE SPLIT EDITORIAL) ==================== -->
-    <div id="login-screen" class="fixed inset-0 z-50 bg-editorial flex items-center justify-center p-4 sm:p-6">
-        <div class="w-full max-w-4xl bg-white rounded-[32px] shadow-2xl shadow-slate-900/10 border border-white/80 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+    <!-- ==================== LOGIN SCREEN (BLUE TOP + WHITE CARD ON MOBILE) ==================== -->
+    <div id="login-screen" class="fixed inset-0 z-50 bg-gradient-to-b from-obsidian via-atharva-900 to-atharva-700 md:bg-editorial md:bg-none overflow-y-auto flex items-stretch md:items-center justify-center p-0 md:p-6">
+        <div class="w-full max-w-4xl bg-transparent md:bg-white md:rounded-[32px] md:shadow-2xl md:shadow-slate-900/10 md:border md:border-white/80 overflow-hidden flex flex-col md:grid md:grid-cols-12 md:my-auto min-h-full md:min-h-0">
             
-            <!-- Left Visual Brand Panel -->
-            <div class="hidden md:flex md:col-span-5 bg-obsidian text-white p-8 flex-col justify-between relative overflow-hidden">
+            <!-- Left / Top Visual Brand Panel (Blue Background) -->
+            <div class="flex md:col-span-5 bg-transparent md:bg-obsidian text-white px-6 pt-12 pb-8 md:p-8 flex-col justify-between relative overflow-hidden shrink-0">
                 <!-- Mesh Glow Accents -->
-                <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-600/30 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-500/30 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="absolute -bottom-24 -left-16 w-64 h-64 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none"></div>
 
                 <div class="relative z-10 flex items-center gap-3">
-                    <div class="w-11 h-11 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-2 flex items-center justify-center">
+                    <div class="w-12 h-12 bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-2 flex items-center justify-center shrink-0">
                         <img src="/logo.png" alt="Logo ATHARVA" class="w-full h-full object-contain" onerror="handleLogoError(this)">
                     </div>
                     <div>
-                        <p class="font-extrabold text-sm tracking-wide">ATHARVA</p>
-                        <p class="text-[11px] text-slate-400">OSIS MAN 6 Jakarta</p>
+                        <p class="font-extrabold text-base tracking-wide leading-tight">ATHARVA</p>
+                        <p class="text-[11px] text-blue-200/90">OSIS MAN 6 Jakarta • 2026/2027</p>
                     </div>
                 </div>
 
-                <div class="relative z-10 my-10">
-                    <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-white/10 border border-white/15 text-blue-200 px-3 py-1 rounded-full mb-4">
+                <div class="relative z-10 mt-8 md:my-10">
+                    <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-white/15 border border-white/20 text-blue-100 px-3 py-1 rounded-full mb-3.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Internal Workspace
                     </span>
                     <h2 class="text-2xl font-extrabold leading-snug tracking-tight">
                         Satu ruang kerja untuk seluruh pengurus OSIS.
                     </h2>
-                    <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                    <p class="text-xs text-blue-100/80 mt-2.5 leading-relaxed">
                         Kelola program kerja tiap divisi, pantau progres tugas, arsip dokumen, hingga koordinasi harian dalam satu dashboard terpusat.
                     </p>
                 </div>
 
-                <div class="relative z-10 flex items-center justify-between text-[11px] text-slate-400 border-t border-white/10 pt-4">
+                <div class="hidden md:flex relative z-10 items-center justify-between text-[11px] text-slate-400 border-t border-white/10 pt-4">
                     <span>Periode 2026/2027</span>
                     <span class="font-semibold text-white">Kabinet ATHARVA</span>
                 </div>
             </div>
 
-            <!-- Right Form Panel -->
-            <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
-                <div class="md:hidden flex items-center gap-3 mb-6">
-                    <div class="w-11 h-11 bg-obsidian rounded-2xl p-2 flex items-center justify-center">
-                        <img src="/logo.png" alt="Logo ATHARVA" class="w-full h-full object-contain" onerror="handleLogoError(this)">
-                    </div>
-                    <div>
-                        <h1 class="font-extrabold text-base text-slate-900">ATHARVA System</h1>
-                        <p class="text-[11px] text-slate-500">OSIS MAN 6 Jakarta • 2026/2027</p>
-                    </div>
-                </div>
-
+            <!-- Right / Bottom White Form Card -->
+            <div class="md:col-span-7 flex-1 bg-white rounded-t-[32px] md:rounded-none mx-0 md:mx-0 p-6 sm:p-10 shadow-[0_-12px_40px_-10px_rgba(0,0,0,0.3)] md:shadow-none flex flex-col justify-center">
                 <div class="mb-6">
                     <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Selamat Datang</h1>
                     <p class="text-xs text-slate-500 mt-1">Masuk menggunakan username dan password pengurus Anda.</p>
