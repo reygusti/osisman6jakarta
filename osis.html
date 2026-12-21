@@ -237,6 +237,7 @@
                     <p class="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-400">Administrasi</p>
                     <ul class="space-y-1">
                         <li><button onclick="navigate('pengumuman')" data-nav="pengumuman" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-megaphone text-lg"></i> Pengumuman</button></li>
+                        <li><button onclick="navigate('izin')" data-nav="izin" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-envelope-simple text-lg"></i> Pengajuan Izin</button></li>
                         <li><button onclick="navigate('notulen')" data-nav="notulen" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-note-pencil text-lg"></i> Notulen Rapat</button></li>
                         <li><button onclick="navigate('dokumen')" data-nav="dokumen" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-file-text text-lg"></i> Pusat Dokumen</button></li>
                         <li><button onclick="navigate('inventaris')" data-nav="inventaris" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-xl transition hover:bg-slate-50 hover:text-slate-900"><i class="ph ph-package text-lg"></i> Inventaris</button></li>
@@ -402,6 +403,42 @@
         let currentRoute = 'dashboard';
         let progressChartInstance = null;
 
+        const STORAGE_KEY_USER = 'atharva_session_user';
+        const STORAGE_KEY_STATE = 'atharva_app_state';
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(STATE));
+            } catch (e) {
+                console.warn('Gagal menyimpan state:', e);
+            }
+        }
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_STATE);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved && typeof saved === 'object') {
+                    Object.keys(STATE).forEach(k => {
+                        if (Array.isArray(saved[k])) STATE[k] = saved[k];
+                    });
+                }
+            } catch (e) {
+                console.warn('Gagal memuat state:', e);
+            }
+        }
+
+        function applyUserSession(account) {
+            currentUser = account;
+            document.getElementById('user-avatar').textContent = currentUser.initials;
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('user-role-label').textContent = currentUser.label;
+            document.getElementById('topbar-role-badge').textContent = `${currentUser.label} · ${currentUser.divisi}`;
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+        }
+
         function fillDemoLogin(username) {
             document.getElementById('login-username').value = username;
             document.getElementById('login-password').value = '123';
@@ -504,6 +541,10 @@
                 { judul: 'Rapat Pleno Akhir Tahun', isi: 'Seluruh pengurus OSIS wajib hadir pada Rabu, 23 Des 2026 pukul 15.30 di Ruang OSIS.', penulis: 'Rey (Ketua)', tanggal: '20 Des 2026', penting: true },
                 { judul: 'Batas Pengumpulan Revisi LPJ ASA', isi: 'Bagi divisi terkait, harap mengunggah dokumentasi tambahan ke Pusat Dokumen sebelum Jumat.', penulis: 'Bintang (Sekretaris)', tanggal: '18 Des 2026', penting: false },
             ],
+            izin: [
+                { id: 201, nama: 'Nadia', divisi: 'Humas', jenis: 'Izin', tanggal: '23 Des 2026', alasan: 'Ada jadwal bimbingan belajar di luar sekolah.', status: 'Menunggu' },
+                { id: 202, nama: 'Fajar', divisi: 'Kreatif', jenis: 'Dispensasi', tanggal: '15 Des 2026', alasan: 'Mewakili sekolah dalam lomba desain poster tingkat kota.', status: 'Disetujui' },
+            ],
             auditLog: [
                 { waktu: '21 Des 2026, 08:45', user: 'Bintang', aksi: 'Mengunggah dokumen Proposal Kegiatan SPEKTRA 2027.pdf' },
                 { waktu: '20 Des 2026, 16:10', user: 'Rey', aksi: 'Memperbarui status proker ASA menjadi Selesai' },
@@ -523,21 +564,20 @@
                 return;
             }
 
-            currentUser = account;
-            
-            document.getElementById('user-avatar').textContent = currentUser.initials;
-            document.getElementById('user-name').textContent = currentUser.name;
-            document.getElementById('user-role-label').textContent = currentUser.label;
-            document.getElementById('topbar-role-badge').textContent = `${currentUser.label} · ${currentUser.divisi}`;
-            
-            document.getElementById('login-screen').classList.add('hidden');
-            document.getElementById('app-shell').classList.remove('hidden');
+            try {
+                localStorage.setItem(STORAGE_KEY_USER, account.username);
+            } catch (err) {}
+
+            applyUserSession(account);
             
             showToast(`Selamat datang, ${currentUser.name}`, 'success');
             navigate('dashboard');
         }
 
         function handleLogout() {
+            try {
+                localStorage.removeItem(STORAGE_KEY_USER);
+            } catch (err) {}
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
             document.getElementById('login-form').reset();
@@ -553,6 +593,7 @@
             divisi: 'Divisi Workspace',
             kalender: 'Kalender Internal',
             pengumuman: 'Pengumuman',
+            izin: 'Pengajuan Izin',
             notulen: 'Notulen Rapat',
             dokumen: 'Pusat Dokumen',
             inventaris: 'Inventaris',
@@ -605,6 +646,7 @@
                 case 'divisi':    container.innerHTML = viewDivisi(); break;
                 case 'kalender':  container.innerHTML = viewKalender(); break;
                 case 'pengumuman':container.innerHTML = viewPengumuman(); break;
+                case 'izin':      container.innerHTML = viewIzin(); break;
                 case 'notulen':   container.innerHTML = viewNotulen(); break;
                 case 'dokumen':   container.innerHTML = viewDokumen(); break;
                 case 'inventaris':container.innerHTML = viewInventaris(); break;
@@ -640,6 +682,9 @@
                         <div class="flex items-center gap-2.5 shrink-0">
                             <button onclick="navigate('tasks')" class="px-4 py-2.5 bg-white text-obsidian hover:bg-blue-50 text-xs font-bold rounded-2xl shadow-sm transition flex items-center gap-1.5">
                                 <i class="ph-bold ph-clipboard-text"></i> Buka Tugas
+                            </button>
+                            <button onclick="navigate('izin')" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-2xl border border-white/15 transition flex items-center gap-1.5">
+                                <i class="ph ph-envelope-simple"></i> Ajukan Izin
                             </button>
                             <a href="/kas.html" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-2xl border border-white/15 transition flex items-center gap-1.5">
                                 <i class="ph ph-wallet"></i> Kas OSIS
@@ -827,6 +872,7 @@
                 status: 'Aktif',
                 tahun: '2026/2027'
             });
+            saveAppState();
             closeModal();
             showToast('Pengurus baru berhasil ditambahkan', 'success');
             renderView('pengurus');
@@ -875,6 +921,7 @@
                                         </div>
                                         <h4 class="text-xs font-bold text-slate-900">${t.judul}</h4>
                                         <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${t.deskripsi}</p>
+                                        ${t.revisi ? `<div class="text-[10px] font-medium text-rose-700 bg-rose-50 border border-rose-200/80 px-2.5 py-1.5 rounded-lg mt-2.5 flex items-start gap-1.5"><i class="ph-bold ph-warning-circle mt-0.5 shrink-0"></i> <span><strong>Catatan Revisi:</strong> ${t.revisi}</span></div>` : ''}
                                         ${t.bukti ? `<div class="text-[10px] font-medium text-atharva-600 bg-atharva-50 border border-atharva-100 px-2.5 py-1.5 rounded-lg mt-2.5 flex items-center gap-1.5 truncate"><i class="ph-bold ph-paperclip shrink-0"></i> <span class="truncate">${t.bukti}</span></div>` : ''}
                                         <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                                             <span class="text-[11px] font-medium text-slate-600 flex items-center gap-1"><i class="ph ph-user"></i> ${t.pic}</span>
@@ -883,9 +930,14 @@
                                                     <i class="ph-bold ph-upload-simple"></i> Upload
                                                 </button>
                                             ` : col === 'Review' ? (canAcc ? `
-                                                <button onclick="accTask(${t.id})" class="text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition">
-                                                    <i class="ph-bold ph-check"></i> ACC
-                                                </button>
+                                                <div class="flex items-center gap-1.5">
+                                                    <button onclick="openRevisiTaskModal(${t.id})" class="text-[11px] font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 px-2 py-1.5 rounded-lg flex items-center gap-1 transition">
+                                                        <i class="ph-bold ph-arrow-counter-clockwise"></i> Revisi
+                                                    </button>
+                                                    <button onclick="accTask(${t.id})" class="text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm transition">
+                                                        <i class="ph-bold ph-check"></i> ACC
+                                                    </button>
+                                                </div>
                                             ` : `<span class="text-[10px] font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-md">Direview</span>`) : `
                                                 <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1"><i class="ph-bold ph-check-circle"></i> Selesai</span>
                                             `}
@@ -929,13 +981,51 @@
 
             task.bukti = fileInput.files[0].name;
             task.status = 'Review';
+            task.revisi = '';
             STATE.auditLog.unshift({
                 waktu: 'Baru saja',
                 user: currentUser.name,
                 aksi: `Mengunggah bukti untuk tugas "${task.judul}" (Sedang Direview)`
             });
+            saveAppState();
             closeModal();
             showToast(`Bukti terkirim! "${task.judul}" sekarang Sedang Direview.`, 'success');
+            renderView('tasks');
+        }
+
+        function openRevisiTaskModal(id) {
+            const task = STATE.tasks.find(t => t.id === id);
+            if (!task) return;
+            openModal('Kirim Catatan Revisi', `
+                <form onsubmit="submitRevisiTask(event, ${id})" class="space-y-4 text-xs">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                        <p class="font-bold text-slate-900">${task.judul}</p>
+                        <p class="text-slate-500 mt-0.5">PIC: ${task.pic}</p>
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1.5">Catatan / Komentar Revisi</label>
+                        <textarea id="t-revisi-note" rows="3" required placeholder="Jelaskan bagian yang perlu diperbaiki..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-rose-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold rounded-xl transition">Kembalikan untuk Revisi</button>
+                </form>
+            `);
+        }
+
+        function submitRevisiTask(e, id) {
+            e.preventDefault();
+            const task = STATE.tasks.find(t => t.id === id);
+            if (!task) return;
+            const note = document.getElementById('t-revisi-note').value.trim();
+            task.revisi = note;
+            task.status = 'In Progress';
+            STATE.auditLog.unshift({
+                waktu: 'Baru saja',
+                user: currentUser.name,
+                aksi: `Memberikan revisi pada tugas "${task.judul}"`
+            });
+            saveAppState();
+            closeModal();
+            showToast(`Catatan revisi terkirim ke ${task.pic}.`, 'info');
             renderView('tasks');
         }
 
@@ -948,6 +1038,7 @@
                 user: currentUser.name,
                 aksi: `Menyetujui (ACC) tugas "${task.judul}" hingga Selesai`
             });
+            saveAppState();
             showToast(`Tugas "${task.judul}" di-ACC dan selesai!`, 'success');
             renderView('tasks');
         }
@@ -987,6 +1078,7 @@
                 user: currentUser.name,
                 aksi: `Menambahkan tugas baru "${document.getElementById('t-judul').value.trim()}"`
             });
+            saveAppState();
             closeModal();
             showToast('Tugas baru berhasil ditambahkan', 'success');
             renderView('tasks');
@@ -1134,17 +1226,113 @@
             </div>`;
         }
 
-        function viewNotulen() {
+        // --- 7B. PENGAJUAN IZIN & DISPENSASI ---
+        function viewIzin() {
+            const canApprove = currentUser.canEditAll;
+            const items = canApprove
+                ? STATE.izin
+                : STATE.izin.filter(i => i.nama.toLowerCase() === currentUser.name.toLowerCase());
+
             return `
-            <div class="view-section bg-white border border-slate-200/80 rounded-2xl p-6 shadow-soft">
-                <h3 class="font-bold text-slate-900 text-sm mb-1">Notulen Rapat Pleno #4</h3>
-                <p class="text-xs text-slate-500 mb-4">15 Desember 2026 • Ruang OSIS • Notulis: Bintang</p>
-                <div class="text-xs text-slate-700 space-y-2.5 bg-slate-50 p-4 rounded-xl border border-slate-100 leading-relaxed">
-                    <p><strong>1. Keputusan:</strong> Pelaksanaan SPEKTRA dijadwalkan pada 20 Januari 2027.</p>
-                    <p><strong>2. Tindak Lanjut:</strong> Bintang mengirimkan surat undangan ke 3 sekolah mitra (Deadline: 24 Des 2026).</p>
-                    <p><strong>3. Tindak Lanjut:</strong> Aisyah menyelesaikan finalisasi RAB (Deadline: 23 Des 2026).</p>
+            <div class="view-section space-y-5">
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-sm">Pengajuan Izin & Dispensasi</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">${canApprove ? 'Kelola dan setujui pengajuan izin seluruh pengurus.' : 'Ajukan izin rapat atau dispensasi kegiatan OSIS.'}</p>
+                    </div>
+                    <button onclick="openAddIzinModal()" class="px-4 py-2 bg-atharva-600 hover:bg-atharva-700 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-1.5 w-fit shrink-0 transition">
+                        <i class="ph-bold ph-plus"></i> Ajukan Izin
+                    </button>
+                </div>
+
+                <div class="space-y-3">
+                    ${items.length === 0 ? `
+                        <div class="bg-white border border-slate-200/80 rounded-2xl p-10 text-center text-xs text-slate-400">
+                            Belum ada pengajuan izin.
+                        </div>
+                    ` : items.map(i => `
+                        <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-bold text-slate-900 text-sm">${i.nama}</span>
+                                    <span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">${i.divisi}</span>
+                                    <span class="text-[10px] font-semibold bg-atharva-50 text-atharva-600 px-2 py-0.5 rounded-md">${i.jenis}</span>
+                                </div>
+                                <p class="text-xs text-slate-600">${i.alasan}</p>
+                                <p class="text-[11px] text-slate-400">Tanggal: ${i.tanggal}</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                ${i.status === 'Menunggu' && canApprove ? `
+                                    <button onclick="updateIzinStatus(${i.id}, 'Ditolak')" class="px-3 py-1.5 text-xs font-semibold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 rounded-xl transition">Tolak</button>
+                                    <button onclick="updateIzinStatus(${i.id}, 'Disetujui')" class="px-3 py-1.5 text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl transition">ACC</button>
+                                ` : `
+                                    <span class="text-[11px] font-semibold px-3 py-1 rounded-full ${i.status === 'Disetujui' ? 'bg-emerald-50 text-emerald-700' : i.status === 'Ditolak' ? 'bg-rose-50 text-rose-600' : 'bg-amber-50 text-amber-700'}">${i.status}</span>
+                                `}
+                            </div>
+                        </div>
+                    `).join('')}
                 </div>
             </div>`;
+        }
+
+        function openAddIzinModal() {
+            openModal('Ajukan Izin / Dispensasi', `
+                <form onsubmit="submitIzin(event)" class="space-y-4 text-xs">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block font-medium text-slate-700 mb-1">Jenis</label>
+                            <select id="iz-jenis" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600">
+                                <option>Izin</option><option>Sakit</option><option>Dispensasi</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-medium text-slate-700 mb-1">Tanggal</label>
+                            <input id="iz-tanggal" placeholder="25 Des 2026" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">Alasan</label>
+                        <textarea id="iz-alasan" rows="3" required placeholder="Tuliskan alasan singkat dan jelas..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-atharva-600"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-atharva-600 hover:bg-atharva-700 text-white font-semibold rounded-xl transition">Kirim Pengajuan</button>
+                </form>
+            `);
+        }
+
+        function submitIzin(e) {
+            e.preventDefault();
+            STATE.izin.unshift({
+                id: Date.now(),
+                nama: currentUser.name,
+                divisi: currentUser.divisi,
+                jenis: document.getElementById('iz-jenis').value,
+                tanggal: document.getElementById('iz-tanggal').value.trim(),
+                alasan: document.getElementById('iz-alasan').value.trim(),
+                status: 'Menunggu'
+            });
+            STATE.auditLog.unshift({
+                waktu: 'Baru saja',
+                user: currentUser.name,
+                aksi: `Mengajukan ${document.getElementById('iz-jenis').value} untuk tanggal ${document.getElementById('iz-tanggal').value.trim()}`
+            });
+            saveAppState();
+            closeModal();
+            showToast('Pengajuan izin berhasil dikirim', 'success');
+            renderView('izin');
+        }
+
+        function updateIzinStatus(id, status) {
+            const item = STATE.izin.find(i => i.id === id);
+            if (!item) return;
+            item.status = status;
+            STATE.auditLog.unshift({
+                waktu: 'Baru saja',
+                user: currentUser.name,
+                aksi: `${status} pengajuan ${item.jenis} milik ${item.nama}`
+            });
+            saveAppState();
+            showToast(`Pengajuan izin ${item.nama} ${status.toLowerCase()}.`, status === 'Disetujui' ? 'success' : 'info');
+            renderView('izin');
         }
 
         function viewDokumen() {
@@ -1296,6 +1484,20 @@
             const dd = document.getElementById('notif-dropdown');
             if (dd && !e.target.closest('#notif-dropdown') && !e.target.closest('button[onclick="toggleNotifDropdown()"]')) {
                 dd.classList.add('hidden');
+            }
+        });
+
+        // Restore session & saved data on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAppState();
+            try {
+                const savedUsername = localStorage.getItem(STORAGE_KEY_USER);
+                if (savedUsername && ACCOUNTS[savedUsername]) {
+                    applyUserSession(ACCOUNTS[savedUsername]);
+                    navigate('dashboard');
+                }
+            } catch (e) {
+                console.warn('Gagal memulihkan sesi:', e);
             }
         });
     </script>
